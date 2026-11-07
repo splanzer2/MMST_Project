@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Demand hauptstrassen.net.xml: Werktags-Morgenspitze 07-08 Uhr (MSP), Zaehlungen Kanton Aargau 2025.
+     OD-Matrix per Furness (IPF) aus Ein-/Ausfahrtszaehlungen; Beziehungen Cluster<->12800567630 und
+     2215465347<->10655769164 mit Gewicht 0.1. Poststrasse-Ausfahrt = Einfahrt (377 Fz/h).
+     Fahrzeugmix: LW-Anteil je Zaehlstelle, Rest nach Swiss10-Verteilung Zaehlstelle 1392 (R1).
+     Parameter: SUMO Vehicle Type Parameter Defaults, Krauss sigma=0.5 tau=1.0. -->
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <vType id="motorrad" vClass="motorcycle" length="2.2" width="0.9" minGap="2.5" accel="6.0" decel="10.0" emergencyDecel="10.0" maxSpeed="55.56" speedDev="0.1" sigma="0.5" tau="1.0" guiShape="motorcycle" color="0,0,1"/>
+    <vType id="pw" vClass="passenger" length="5.0" width="1.8" minGap="2.5" accel="2.6" decel="4.5" emergencyDecel="9.0" maxSpeed="55.56" speedDev="0.1" sigma="0.5" tau="1.0" guiShape="passenger" color="1,1,0"/>
+    <vType id="lieferwagen" vClass="delivery" length="6.5" width="2.16" minGap="2.5" accel="2.6" decel="4.5" emergencyDecel="9.0" maxSpeed="55.56" speedDev="0.05" sigma="0.5" tau="1.0" guiShape="delivery" color="0,1,0"/>
+    <vType id="lastwagen" vClass="truck" length="12.0" width="2.55" minGap="2.5" accel="1.3" decel="4.0" emergencyDecel="7.0" maxSpeed="22.22" speedDev="0.05" sigma="0.5" tau="1.0" guiShape="truck" color="1,0,0"/>
+
+    <!-- Mix Einfahrt cluster1798108933_51965968: LW-Anteil 4.2 % -->
+    <vTypeDistribution id="mix_cluster1798108933_51965968" vTypes="motorrad pw lieferwagen lastwagen" probabilities="0.0080 0.8690 0.0813 0.0418"/>
+    <!-- Mix Einfahrt 12800567630: LW-Anteil 3.0 % -->
+    <vTypeDistribution id="mix_12800567630" vTypes="motorrad pw lieferwagen lastwagen" probabilities="0.0080 0.8794 0.0822 0.0304"/>
+    <!-- Mix Einfahrt 1788501067: LW-Anteil 5.4 % -->
+    <vTypeDistribution id="mix_1788501067" vTypes="motorrad pw lieferwagen lastwagen" probabilities="0.0079 0.8582 0.0802 0.0537"/>
+    <!-- Mix Einfahrt 1756734994: LW-Anteil 5.1 % -->
+    <vTypeDistribution id="mix_1756734994" vTypes="motorrad pw lieferwagen lastwagen" probabilities="0.0079 0.8604 0.0805 0.0512"/>
+    <!-- Mix Einfahrt 10655769164: LW-Anteil 4.3 % -->
+    <vTypeDistribution id="mix_10655769164" vTypes="motorrad pw lieferwagen lastwagen" probabilities="0.0079 0.8682 0.0812 0.0426"/>
+    <!-- Mix Einfahrt 2215465347: LW-Anteil 2.7 % -->
+    <vTypeDistribution id="mix_2215465347" vTypes="motorrad pw lieferwagen lastwagen" probabilities="0.0081 0.8827 0.0825 0.0267"/>
+    <!-- Mix Einfahrt 12810567427: LW-Anteil 4.3 % -->
+    <vTypeDistribution id="mix_12810567427" vTypes="motorrad pw lieferwagen lastwagen" probabilities="0.0079 0.8682 0.0812 0.0426"/>
+
+    <!-- Einfahrt cluster1798108933_51965968: 777 Fz/h (halbiert, urspruenglich 1554 Fz/h) -->
+    <flow id="cluster1798108933_51965968__12800567630" type="mix_cluster1798108933_51965968" begin="0" end="3600" from="83105501" to="-342552525" vehsPerHour="12.3" departLane="best" departSpeed="max"/>
+    <flow id="cluster1798108933_51965968__1788501067" type="mix_cluster1798108933_51965968" begin="0" end="3600" from="83105501" to="398609302" vehsPerHour="151.2" departLane="best" departSpeed="max"/>
+    <flow id="cluster1798108933_51965968__1756734994" type="mix_cluster1798108933_51965968" begin="0" end="3600" from="83105501" to="24513477" vehsPerHour="232.2" departLane="best" departSpeed="max"/>
+    <flow id="cluster1798108933_51965968__10655769164" type="mix_cluster1798108933_51965968" begin="0" end="3600" from="83105501" to="-331268575#0" vehsPerHour="111.2" departLane="best" departSpeed="max"/>
+    <flow id="cluster1798108933_51965968__2215465347" type="mix_cluster1798108933_51965968" begin="0" end="3600" from="83105501" to="784031103" vehsPerHour="164.1" departLane="best" departSpeed="max"/>
+    <flow id="cluster1798108933_51965968__12810567427" type="mix_cluster1798108933_51965968" begin="0" end="3600" from="83105501" to="E1" vehsPerHour="106.2" departLane="best" departSpeed="max"/>
+    <!-- Einfahrt 12800567630: 461 Fz/h -->
+    <flow id="12800567630__cluster1798108933_51965968" type="mix_12800567630" begin="0" end="3600" from="342552525" to="326801297" vehsPerHour="36.7" departLane="best" departSpeed="max"/>
+    <flow id="12800567630__1788501067" type="mix_12800567630" begin="0" end="3600" from="342552525" to="398609302" vehsPerHour="83.9" departLane="best" departSpeed="max"/>
+    <flow id="12800567630__1756734994" type="mix_12800567630" begin="0" end="3600" from="342552525" to="24513477" vehsPerHour="128.8" departLane="best" departSpeed="max"/>
+    <flow id="12800567630__10655769164" type="mix_12800567630" begin="0" end="3600" from="342552525" to="-331268575#0" vehsPerHour="61.7" departLane="best" departSpeed="max"/>
+    <flow id="12800567630__2215465347" type="mix_12800567630" begin="0" end="3600" from="342552525" to="784031103" vehsPerHour="91.0" departLane="best" departSpeed="max"/>
+    <flow id="12800567630__12810567427" type="mix_12800567630" begin="0" end="3600" from="342552525" to="E1" vehsPerHour="58.9" departLane="best" departSpeed="max"/>
+    <!-- Einfahrt 1788501067: 410 Fz/h -->
+    <flow id="1788501067__cluster1798108933_51965968" type="mix_1788501067" begin="0" end="3600" from="-398609302" to="326801297" vehsPerHour="193.9" departLane="best" departSpeed="max"/>
+    <flow id="1788501067__12800567630" type="mix_1788501067" begin="0" end="3600" from="-398609302" to="-342552525" vehsPerHour="36.0" departLane="best" departSpeed="max"/>
+    <flow id="1788501067__1756734994" type="mix_1788501067" begin="0" end="3600" from="-398609302" to="24513477" vehsPerHour="68.1" departLane="best" departSpeed="max"/>
+    <flow id="1788501067__10655769164" type="mix_1788501067" begin="0" end="3600" from="-398609302" to="-331268575#0" vehsPerHour="32.6" departLane="best" departSpeed="max"/>
+    <flow id="1788501067__2215465347" type="mix_1788501067" begin="0" end="3600" from="-398609302" to="784031103" vehsPerHour="48.1" departLane="best" departSpeed="max"/>
+    <flow id="1788501067__12810567427" type="mix_1788501067" begin="0" end="3600" from="-398609302" to="E1" vehsPerHour="31.2" departLane="best" departSpeed="max"/>
+    <!-- Einfahrt 1756734994: 898 Fz/h -->
+    <flow id="1756734994__cluster1798108933_51965968" type="mix_1756734994" begin="0" end="3600" from="-24513477" to="326801297" vehsPerHour="450.8" departLane="best" departSpeed="max"/>
+    <flow id="1756734994__12800567630" type="mix_1756734994" begin="0" end="3600" from="-24513477" to="-342552525" vehsPerHour="83.8" departLane="best" departSpeed="max"/>
+    <flow id="1756734994__1788501067" type="mix_1756734994" begin="0" end="3600" from="-24513477" to="398609302" vehsPerHour="103.2" departLane="best" departSpeed="max"/>
+    <flow id="1756734994__10655769164" type="mix_1756734994" begin="0" end="3600" from="-24513477" to="-331268575#0" vehsPerHour="75.8" departLane="best" departSpeed="max"/>
+    <flow id="1756734994__2215465347" type="mix_1756734994" begin="0" end="3600" from="-24513477" to="784031103" vehsPerHour="111.9" departLane="best" departSpeed="max"/>
+    <flow id="1756734994__12810567427" type="mix_1756734994" begin="0" end="3600" from="-24513477" to="E1" vehsPerHour="72.4" departLane="best" departSpeed="max"/>
+    <!-- Einfahrt 10655769164: 377 Fz/h -->
+    <flow id="10655769164__cluster1798108933_51965968" type="mix_10655769164" begin="0" end="3600" from="331268575#0" to="326801297" vehsPerHour="193.2" departLane="best" departSpeed="max"/>
+    <flow id="10655769164__12800567630" type="mix_10655769164" begin="0" end="3600" from="331268575#0" to="-342552525" vehsPerHour="35.9" departLane="best" departSpeed="max"/>
+    <flow id="10655769164__1788501067" type="mix_10655769164" begin="0" end="3600" from="331268575#0" to="398609302" vehsPerHour="44.2" departLane="best" departSpeed="max"/>
+    <flow id="10655769164__1756734994" type="mix_10655769164" begin="0" end="3600" from="331268575#0" to="24513477" vehsPerHour="67.9" departLane="best" departSpeed="max"/>
+    <flow id="10655769164__2215465347" type="mix_10655769164" begin="0" end="3600" from="331268575#0" to="784031103" vehsPerHour="4.8" departLane="best" departSpeed="max"/>
+    <flow id="10655769164__12810567427" type="mix_10655769164" begin="0" end="3600" from="331268575#0" to="E1" vehsPerHour="31.0" departLane="best" departSpeed="max"/>
+    <!-- Einfahrt 2215465347: 412 Fz/h -->
+    <flow id="2215465347__cluster1798108933_51965968" type="mix_2215465347" begin="0" end="3600" from="-784031103" to="326801297" vehsPerHour="212.0" departLane="best" departSpeed="max"/>
+    <flow id="2215465347__12800567630" type="mix_2215465347" begin="0" end="3600" from="-784031103" to="-342552525" vehsPerHour="39.4" departLane="best" departSpeed="max"/>
+    <flow id="2215465347__1788501067" type="mix_2215465347" begin="0" end="3600" from="-784031103" to="398609302" vehsPerHour="48.5" departLane="best" departSpeed="max"/>
+    <flow id="2215465347__1756734994" type="mix_2215465347" begin="0" end="3600" from="-784031103" to="24513477" vehsPerHour="74.5" departLane="best" departSpeed="max"/>
+    <flow id="2215465347__10655769164" type="mix_2215465347" begin="0" end="3600" from="-784031103" to="-331268575#0" vehsPerHour="3.6" departLane="best" departSpeed="max"/>
+    <flow id="2215465347__12810567427" type="mix_2215465347" begin="0" end="3600" from="-784031103" to="E1" vehsPerHour="34.1" departLane="best" departSpeed="max"/>
+    <!-- Einfahrt 12810567427: 452 Fz/h -->
+    <flow id="12810567427__cluster1798108933_51965968" type="mix_12810567427" begin="0" end="3600" from="-E1" to="326801297" vehsPerHour="207.1" departLane="best" departSpeed="max"/>
+    <flow id="12810567427__12800567630" type="mix_12810567427" begin="0" end="3600" from="-E1" to="-342552525" vehsPerHour="38.5" departLane="best" departSpeed="max"/>
+    <flow id="12810567427__1788501067" type="mix_12810567427" begin="0" end="3600" from="-E1" to="398609302" vehsPerHour="47.4" departLane="best" departSpeed="max"/>
+    <flow id="12810567427__1756734994" type="mix_12810567427" begin="0" end="3600" from="-E1" to="24513477" vehsPerHour="72.8" departLane="best" departSpeed="max"/>
+    <flow id="12810567427__10655769164" type="mix_12810567427" begin="0" end="3600" from="-E1" to="-331268575#0" vehsPerHour="34.8" departLane="best" departSpeed="max"/>
+    <flow id="12810567427__2215465347" type="mix_12810567427" begin="0" end="3600" from="-E1" to="784031103" vehsPerHour="51.4" departLane="best" departSpeed="max"/>
+</routes>
