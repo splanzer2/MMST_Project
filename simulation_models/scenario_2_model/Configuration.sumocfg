@@ -7,8 +7,8 @@
     </input>
     <time>
         <begin value="0"/>
-        <!-- TODO: extend demand to 06-09 h and set end to 10800 (at least 3 hours required) -->
-        <end value="3600"/>
+        <!-- t=0 entspricht 06:00 Uhr, Auswertung Spitzenstunde 07-08 = t 3600 bis 7200; Demand per make_demand_3h.py (PEAK_SCALE 0.60) -->
+        <end value="10800"/>
         <step-length value="1"/>
     </time>
     <processing>
