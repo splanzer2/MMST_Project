@@ -1,0 +1,20 @@
+station,strasse,richtung,edge,h06,h07,h08,lw_anteil
+898,Rohrerstrasse,ins Netz,1383558447,512,888,746,0.048
+898,Rohrerstrasse,aus dem Netz,90774661,618,645,532,
+3011,Nordring,ins Netz,342552525,377,461,361,0.030
+3011,Nordring,aus dem Netz,-342552525,137,226,192,
+1004,Bahnhofstrasse/Telli,ins Netz,-4725807,240,410,374,0.054
+1004,Bahnhofstrasse/Telli,aus dem Netz,4725807,400,551,416,
+1047,Muehlemattstrasse,ins Netz,-24513477,617,897,633,0.051
+1047,Muehlemattstrasse,aus dem Netz,24513477,511,767,656,
+1389,Hintere Bahnhofstrasse,ins Netz (nach Gais),-784031103,490,556,517,0.036
+1389,Hintere Bahnhofstrasse,aus dem Netz (nach Kreisel Rosengarten),784031103,284,411,406,
+1624,Buchserstrasse,ins Netz,-1167955365,310,452,467,0.058
+1624,Buchserstrasse,aus dem Netz,1167955365,302,385,386,
+544,Buchserstrasse Kreuzplatz,innen nach Suhr,-783834332,416,607,549,
+544,Buchserstrasse Kreuzplatz,innen nach Kreuzplatz,783834332,544,743,691,
+1184,Laurenzenvorstadt,innen nach Kreuzplatz,89178171#0,280,396,278,
+1184,Laurenzenvorstadt,innen nach Laurenzenvorstadt,327335622,854,1453,1338,
+1626,Industriestrasse,innen nach Gais,377115030#0,207,348,311,
+1626,Industriestrasse,innen nach Industriestrasse,-377115030#0,166,190,199,
+3050,Poststrasse,innen nach Bahnhofstrasse,37721792#0,248,377,330,

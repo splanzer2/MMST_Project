@@ -1,0 +1,58 @@
+stunde,station,strasse,richtung,edge,gezaehlt,od_modell,geh
+h06,898,Rohrerstrasse,ins Netz,1383558447,512,512,0.0
+h06,898,Rohrerstrasse,aus dem Netz,90774661,618,618,0.0
+h06,3011,Nordring,ins Netz,342552525,377,377,0.0
+h06,3011,Nordring,aus dem Netz,-342552525,137,137,0.0
+h06,1004,Bahnhofstrasse/Telli,ins Netz,-4725807,240,240,0.0
+h06,1004,Bahnhofstrasse/Telli,aus dem Netz,4725807,400,400,0.0
+h06,1047,Muehlemattstrasse,ins Netz,-24513477,617,617,0.0
+h06,1047,Muehlemattstrasse,aus dem Netz,24513477,511,511,0.0
+h06,1389,Hintere Bahnhofstrasse,ins Netz (nach Gais),-784031103,490,490,0.0
+h06,1389,Hintere Bahnhofstrasse,aus dem Netz (nach Kreisel Rosengarten),784031103,284,284,0.0
+h06,1624,Buchserstrasse,ins Netz,-1167955365,310,310,0.0
+h06,1624,Buchserstrasse,aus dem Netz,1167955365,302,302,0.0
+h06,544,Buchserstrasse Kreuzplatz,innen nach Suhr,-783834332,416,416,0.0
+h06,544,Buchserstrasse Kreuzplatz,innen nach Kreuzplatz,783834332,544,544,0.0
+h06,1184,Laurenzenvorstadt,innen nach Kreuzplatz,89178171#0,280,280,0.0
+h06,1184,Laurenzenvorstadt,innen nach Laurenzenvorstadt,327335622,854,854,0.0
+h06,1626,Industriestrasse,innen nach Gais,377115030#0,207,207,0.0
+h06,1626,Industriestrasse,innen nach Industriestrasse,-377115030#0,166,166,0.0
+h06,3050,Poststrasse,innen nach Bahnhofstrasse,37721792#0,248,248,0.0
+h07,898,Rohrerstrasse,ins Netz,1383558447,888,888,0.0
+h07,898,Rohrerstrasse,aus dem Netz,90774661,645,645,0.0
+h07,3011,Nordring,ins Netz,342552525,461,461,0.0
+h07,3011,Nordring,aus dem Netz,-342552525,226,226,0.0
+h07,1004,Bahnhofstrasse/Telli,ins Netz,-4725807,410,410,0.0
+h07,1004,Bahnhofstrasse/Telli,aus dem Netz,4725807,551,551,0.0
+h07,1047,Muehlemattstrasse,ins Netz,-24513477,897,897,0.0
+h07,1047,Muehlemattstrasse,aus dem Netz,24513477,767,767,0.0
+h07,1389,Hintere Bahnhofstrasse,ins Netz (nach Gais),-784031103,556,556,0.0
+h07,1389,Hintere Bahnhofstrasse,aus dem Netz (nach Kreisel Rosengarten),784031103,411,411,0.0
+h07,1624,Buchserstrasse,ins Netz,-1167955365,452,452,0.0
+h07,1624,Buchserstrasse,aus dem Netz,1167955365,385,385,0.0
+h07,544,Buchserstrasse Kreuzplatz,innen nach Suhr,-783834332,607,607,0.0
+h07,544,Buchserstrasse Kreuzplatz,innen nach Kreuzplatz,783834332,743,743,0.0
+h07,1184,Laurenzenvorstadt,innen nach Kreuzplatz,89178171#0,396,396,0.0
+h07,1184,Laurenzenvorstadt,innen nach Laurenzenvorstadt,327335622,1453,1453,0.0
+h07,1626,Industriestrasse,innen nach Gais,377115030#0,348,348,0.0
+h07,1626,Industriestrasse,innen nach Industriestrasse,-377115030#0,190,190,0.0
+h07,3050,Poststrasse,innen nach Bahnhofstrasse,37721792#0,377,377,0.0
+h08,898,Rohrerstrasse,ins Netz,1383558447,746,746,0.0
+h08,898,Rohrerstrasse,aus dem Netz,90774661,532,532,0.0
+h08,3011,Nordring,ins Netz,342552525,361,361,0.0
+h08,3011,Nordring,aus dem Netz,-342552525,192,192,0.0
+h08,1004,Bahnhofstrasse/Telli,ins Netz,-4725807,374,374,0.0
+h08,1004,Bahnhofstrasse/Telli,aus dem Netz,4725807,416,416,0.0
+h08,1047,Muehlemattstrasse,ins Netz,-24513477,633,633,0.0
+h08,1047,Muehlemattstrasse,aus dem Netz,24513477,656,656,0.0
+h08,1389,Hintere Bahnhofstrasse,ins Netz (nach Gais),-784031103,517,517,0.0
+h08,1389,Hintere Bahnhofstrasse,aus dem Netz (nach Kreisel Rosengarten),784031103,406,406,0.0
+h08,1624,Buchserstrasse,ins Netz,-1167955365,467,467,0.0
+h08,1624,Buchserstrasse,aus dem Netz,1167955365,386,386,0.0
+h08,544,Buchserstrasse Kreuzplatz,innen nach Suhr,-783834332,549,549,0.0
+h08,544,Buchserstrasse Kreuzplatz,innen nach Kreuzplatz,783834332,691,691,0.0
+h08,1184,Laurenzenvorstadt,innen nach Kreuzplatz,89178171#0,278,278,0.0
+h08,1184,Laurenzenvorstadt,innen nach Laurenzenvorstadt,327335622,1338,1338,0.0
+h08,1626,Industriestrasse,innen nach Gais,377115030#0,311,311,0.0
+h08,1626,Industriestrasse,innen nach Industriestrasse,-377115030#0,199,199,0.0
+h08,3050,Poststrasse,innen nach Bahnhofstrasse,37721792#0,330,330,0.0

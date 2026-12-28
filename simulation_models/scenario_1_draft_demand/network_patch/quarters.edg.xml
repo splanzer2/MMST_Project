@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<edges>
+    <!-- Hauptstrassen an der Einmuendung teilen -->
+    <edge id="331268575#0"><split pos="-60" id="KASERNEN" idBefore="331268575#0" idAfter="331268575#0b"/></edge>
+    <edge id="-331268575#0"><split pos="60" id="KASERNEN" idBefore="-331268575#0b" idAfter="-331268575#0"/></edge>
+    <edge id="1383642503#0"><split pos="47" id="RAUCH" idBefore="1383642503#0" idAfter="1383642503#0b"/></edge>
+    <edge id="Q_Kasernenstrasse_out" from="KASERNEN" to="Q_Kasernenstrasse" numLanes="1" speed="13.89" priority="1" shape="131,123 127,133 115,193"/>
+    <edge id="Q_Kasernenstrasse_in" from="Q_Kasernenstrasse" to="KASERNEN" numLanes="1" speed="13.89" priority="1" shape="115,193 127,133 131,123"/>
+    <edge id="Q_Rauchensteinstrasse_out" from="RAUCH" to="Q_Rauchensteinstrasse" numLanes="1" speed="13.89" priority="1" shape="437,352 439,357 443,377 445,412 448,474"/>
+    <edge id="Q_Rauchensteinstrasse_in" from="Q_Rauchensteinstrasse" to="RAUCH" numLanes="1" speed="13.89" priority="1" shape="448,474 445,412 443,377 439,357 437,352"/>
+    <edge id="Q_Herzogstrasse_out" from="1770849307" to="Q_Herzogstrasse" numLanes="1" speed="13.89" priority="1" shape="635,107 636,104 639,91 643,40"/>
+    <edge id="Q_Herzogstrasse_in" from="Q_Herzogstrasse" to="1770849307" numLanes="1" speed="13.89" priority="1" shape="643,40 639,91 636,104 635,107"/>
+    <edge id="Q_Nordallee_out" from="1801869297" to="Q_Nordallee" numLanes="1" speed="8.33" priority="1" shape="900,53 897,44 903,2 910,-50"/>
+    <edge id="Q_Nordallee_in" from="Q_Nordallee" to="1801869297" numLanes="1" speed="8.33" priority="1" shape="910,-50 903,2 897,44 900,53"/>
+    <edge id="Q_AdolfFreyStrasse_out" from="1789977149" to="Q_AdolfFreyStrasse" numLanes="1" speed="8.33" priority="1" shape="616,328 612,334 609,344 608,430"/>
+    <edge id="Q_AdolfFreyStrasse_in" from="Q_AdolfFreyStrasse" to="1789977149" numLanes="1" speed="8.33" priority="1" shape="608,430 609,344 612,334 616,328"/>
+    <edge id="Q_Ruechligweg_out" from="1788501023" to="Q_Ruechligweg" numLanes="1" speed="8.33" priority="1" shape="553,711 548,732 501,791"/>
+    <edge id="Q_Ruechligweg_in" from="Q_Ruechligweg" to="1788501023" numLanes="1" speed="8.33" priority="1" shape="501,791 548,732 553,711"/>
+    <edge id="Q_Industrie_out" from="1770788088" to="Q_Industrie" numLanes="1" speed="8.33" priority="1" shape="911,239 930,165"/>
+    <edge id="Q_Industrie_in" from="Q_Industrie" to="1770788088" numLanes="1" speed="8.33" priority="1" shape="930,165 911,239"/>
+    <!-- Alte Rohrerstrasse: Ausfahrt und Einfahrt sind getrennte Einbahnen -->
+    <edge id="Q_AlteRohrerstrasse_out" from="1789977247" to="Q_AlteRohrerstrasse_o" numLanes="1" speed="13.89" priority="1" shape="834,513 865,522 876,525 901,529 925,526"/>
+    <edge id="Q_AlteRohrerstrasse_in" from="Q_AlteRohrerstrasse_i" to="29973030" numLanes="1" speed="13.89" priority="1" shape="936,530 913,535 904,537 898,541 894,544"/>
+</edges>
