@@ -1,6 +1,15 @@
 \section{Introduction}
-In the morning peak, traffic from the motorway link A1R, from Buchs and Suhr and from the western suburbs meets in the centre of Aarau. Much of it passes two junctions that are only about 200~m apart, the signalised Kreuzplatz and the roundabout Gais on the other side of the railway tunnel. The canton reports regular queues between them [1] and rates the Kreuzplatz at level of service D in the morning peak [2]. We chose the case because we know the place and because it combines a motorway link with a dense urban network.
+\subsection{Motivation}
+In the morning peak, traffic from the motorway link A1R, from Buchs and Suhr and from the western suburbs meets in the centre of Aarau. The canton reports regular queues between the two central junctions \citep{ag_strasse} and rates one of them, the Kreuzplatz, at level of service D in the morning peak \citep{ag_vm}. We chose the case because we know the place and because it combines a motorway link with a dense urban network.
 
-Our interim model showed complete gridlock, which was mainly a modelling error. Large junctions had been imported as many small, uncoordinated signals, two count stations were assigned wrongly, and no trip could start or end in the neighbourhoods. We therefore rebuilt the model from the raw data and followed the feedback on the interim presentation: (1)~neighbourhood entries and exits are included, (2)~two instead of four vehicle types are used, (3)~route guidance is only a tested and rejected variant, and (4)~driving behaviour is calibrated.
+\subsection{Problem definition}
+Much of the traffic passes two junctions that are only about 200~m apart: the signalised Kreuzplatz and the roundabout Gais on the other side of the railway tunnel. A queue at one of them quickly affects the other. We therefore have to know which junction limits the capacity, and whether signals at the known junctions are enough, or whether the control has to act at the roundabout itself.
 
-The study answers three questions. Where does delay arise on a normal weekday between 06:00 and 09:00? Which measure reduces it most, a new signal control or a small change of the infrastructure? Does the ranking hold if demand grows or if our assumptions are wrong?
+\subsection{Objectives}
+The study compares the current situation with two traffic control solutions between 06:00 and 09:00 and answers three questions:
+\begin{enumerate}
+\item Where does delay arise on a normal weekday (scenario~1, base)?
+\item By how much does an adaptive control of the existing signals reduce the delay (scenario~2)?
+\item Does it help more to meter two entries of the roundabout Gais, in the way of ramp metering, so that the blocked entry finds gaps (scenario~3)?
+\end{enumerate}
+Both solutions only need signals, detectors and software. We test them at the demand of today and at a possible future demand of +10~\%.

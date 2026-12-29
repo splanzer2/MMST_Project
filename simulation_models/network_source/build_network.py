@@ -6,7 +6,7 @@ Signal programs: see signals.py.  Usage: python build_network.py [output.net.xml
 """
 import os, subprocess, sys
 import sumolib, sumo
-HERE = os.path.dirname(os.path.abspath(__file__)); os.environ.setdefault("SUMO_HOME", sumo.SUMO_HOME)
+HERE = os.path.dirname(os.path.abspath(__file__)); os.environ["SUMO_HOME"] = sumo.SUMO_HOME
 JOIN = {  # signalised intersections: OSM nodes that belong to one physical intersection
  "KP": ("Kreuzplatz", "30173215 304124363 304124369 1034470857 1034470862 10287833583 12810567414 1773338745"),
  "TR": ("Tellirain / Poststrasse", "30173181 1773352379"),

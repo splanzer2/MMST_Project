@@ -1,6 +1,7 @@
 """Network variants for the solution scenarios, derived from Network.net.xml with patch files (reproducible, no manual editing)."""
 import os, subprocess, sys
-import sumolib
+import sumolib, sumo
+os.environ["SUMO_HOME"] = sumo.SUMO_HOME
 HERE = os.path.dirname(os.path.abspath(__file__)); BASE = os.path.join(HERE, "Network.net.xml")
 P = {}
 P["bypass"] = dict(edg="""<edges>

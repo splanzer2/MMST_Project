@@ -1,6 +1,6 @@
 """Scenario 7: Gershenson type self-organising signals. Run: python RunSimulation.py --seed 1 [--gui] [--libsumo]"""
 import os, sys
-SCEN_DIR = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(SCEN_DIR, "..", "common"))
+SCEN_DIR = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(SCEN_DIR, "..", "..", "common"))
 from controllers import *
 
 def make(S, net):

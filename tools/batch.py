@@ -22,10 +22,13 @@ def collect():
     c, key = os.path.join(ROOT, "simulation_analysis/results/runs.csv"), ["scenario", "scale", "seed"]; d = pd.DataFrame([json.load(open(f)) for f in glob.glob(RUNS + "/scenario_*/seed*/kpi.json")]).drop(columns=["runtime"])
     if os.path.exists(c): d = pd.concat([pd.read_csv(c), d], ignore_index=True)
     d = d.drop_duplicates(key, keep="last").sort_values(key); d.to_csv(c, index=False); return d
-def batch(jobs, workers=2):
+def batch(jobs, workers=int(os.environ.get("MMST_WORKERS", 2))):
     with ThreadPoolExecutor(workers) as ex: r = list(ex.map(one, jobs))
     collect(); return r
-def path(n): return n if os.path.isdir(n) else os.path.join(MODELS, n if n.endswith("_model") else n)
+def path(n):
+    """folder of a scenario: the three scenarios of the report lie in simulation_models/, all further variants in simulation_models/variants/"""
+    if os.path.isdir(n): return n
+    p = os.path.join(MODELS, n); return p if os.path.isdir(p) else os.path.join(MODELS, "variants", n)
 if __name__ == "__main__":
     a = argparse.ArgumentParser(); a.add_argument("scenarios", nargs="+"); a.add_argument("--seeds", default="1-3"); a.add_argument("--scale", type=float, nargs="+", default=[1.0]); a = a.parse_args()
     batch([(os.path.basename(path(s).rstrip("/")).replace("_model", ""), path(s), i, x) for s in a.scenarios for x in a.scale for i in seeds(a.seeds)])

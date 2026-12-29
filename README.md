@@ -2,39 +2,32 @@
 
 Group project in *Microscopic Modelling and Simulation of Traffic Operations* (101-0492-00L, HS2026, ETH Zürich). Group K: Severin Planzer, Carlos Hunziker.
 
-![Follow cam, base against solution](media/follow_cam_split.gif)
-
-*The same trip at demand +10 %: base (left) and max-pressure with bypass (right).*
-
 ## Case study
 
-In the morning peak, traffic from the motorway link A1R, Buchs, Suhr and the western suburbs meets at the signalised Kreuzplatz and the roundabout Gais in Aarau. We model the network around seven cantonal count stations from 06:00 to 09:00 in SUMO, including neighbourhood traffic, calibrate it with counts and TomTom travel times, and test eleven solutions.
+In the morning peak, traffic from the motorway link A1R, Buchs, Suhr and the western suburbs meets at the signalised Kreuzplatz and the roundabout Gais in Aarau. We model the network around seven cantonal count stations from 06:00 to 09:00 in SUMO, including neighbourhood traffic, and calibrate it with counts and TomTom travel times. Then we compare the current situation with two traffic control solutions.
 
-**Result:** the bottleneck is the entry of Industriestrasse at the roundabout Gais. We recommend max-pressure signal control together with a short right-turn bypass at Gais (scenario 12). The mean delay falls by 12 % today and by 34 % at +10 % demand. Full report: [`report/report.pdf`](report/report.pdf).
+**Result:** we recommend scenario 2, max-pressure control. It reduces the mean delay by about 7 % at both demand levels, as long as the network is not saturated (see `docs/sensitivity.md`). The metering of scenario 3 has no effect today. At +10 % demand it reduces the delay by 6 %, but this is not significant (p = 0.055). The bottleneck is the entry of Industriestrasse at the roundabout Gais, and neither control removes its queue.
 
-| Demand | Base | Max-pressure (2) | Gais bypass (4) | Both (12) |
-|---|---|---|---|---|
-| Today, mean delay [s/veh] | 55.8 ± 1.5 | 51.8 ± 1.4 | 52.8 ± 0.6 | **48.9 ± 0.8** |
-| +10 %, mean delay [s/veh] | 92.6 ± 11.8 | 86.1 ± 9.9 | 65.1 ± 3.7 | **60.9 ± 3.0** |
+| Mean delay [s/veh] | 1 Base | 2 Max-pressure | 3 Metering at Gais |
+|---|---|---|---|
+| Today | 55.8 ± 1.5 | **51.6 ± 1.4** (-7.4 %) | 55.7 ± 1.8 (-0.2 %) |
+| Demand +10 % | 92.6 ± 11.8 | **86.1 ± 9.9** (-7.0 %) | 86.9 ± 10.6 (-6.1 %) |
 
 Ten seeds, 95 % confidence interval.
 
+Full report: [`report/report.pdf`](report/report.pdf).
+
 ## Scenarios
 
-| No. | Folder `simulation_models/` | Description | Type |
+| No. | Folder | Description | Control |
 |---|---|---|---|
-| 1 | `scenario_1_model` | Current situation, actuated signals | base |
-| 2 | `scenario_2_model` | Max-pressure control at all nine controllers | TraCI |
-| 3 | `scenario_3_model` | Metering of two entries of the roundabout Gais | TraCI |
-| 4 | `scenario_4_model` | Right-turn bypass at the roundabout Gais | infrastructure |
-| 5 | `scenario_5_model` | Webster fixed-time plans, 80 s cycle, green wave | signal plan |
-| 6 | `scenario_6_model` | Retimed actuated signals | signal plan |
-| 7 | `scenario_7_model` | Self-organising signals | TraCI |
-| 8 | `scenario_8_model` | Gating of the motorway link inflow | TraCI |
-| 9 | `scenario_9_model` | 30 km/h in the centre | speed limit |
-| 10 | `scenario_10_model` | Route guidance for 30 % of the drivers (tested and rejected) | information |
-| 11 | `scenario_11_model` | Scenarios 2 and 3 combined | TraCI |
-| 12 | `scenario_12_model` | Scenarios 2 and 4 combined (recommended) | TraCI, infrastructure |
+| 1 | `simulation_models/scenario_1_model` | Base: current situation, no measure | actuated signals, no TraCI |
+| 2 | `simulation_models/scenario_2_model` | Max-pressure control at all nine signal controllers | TraCI, class `MaxPressure` |
+| 3 | `simulation_models/scenario_3_model` | Ramp metering control (ALINEA) at two entries of the roundabout Gais | TraCI, class `AlineaMeter` |
+
+Both TraCI controllers are in [`simulation_models/common/controllers.py`](simulation_models/common/controllers.py). Demand, routes and road layout are the same in all three scenarios.
+
+Ten further variants were screened with three seeds. They are not part of the report and lie in `simulation_models/variants/`: Gais bypass (4), Webster fixed time (5), retimed signals (6), self-organising signals (7), gating (8), 30 km/h (9), route guidance (10), max-pressure with simple metering (11), max-pressure with bypass (12) and simple metering (13). Results: [`docs/scenario_screening.md`](docs/scenario_screening.md).
 
 ## Installation
 
@@ -50,19 +43,23 @@ pip install -r requirements.txt
 
 | Command | Effect |
 |---|---|
-| `python run_all.py --quick` | builds network, demand and scenario folders from the raw data, runs scenarios 1 and 12 with one seed, checks quality (about 5 min) |
-| `python run_all.py` | all runs, tables and report figures (about 5 h on two cores, finished runs are skipped) |
+| `python run_all.py --quick` | builds network, demand and scenario folders from the raw data, runs the three scenarios with one seed, checks quality (about 5 min) |
+| `python run_all.py` | all runs, tables and report figures (about 160 runs of one to two minutes, finished runs are skipped) |
+| `python run_all.py --variants` | also builds and runs the variants 4 to 13 |
 | `python run_all.py --estimate --calibrate --compare --videos` | also repeats OD estimation, calibration, the comparison of approaches and the videos (`--videos` needs ffmpeg) |
+
+The environment variable `MMST_WORKERS` sets the number of parallel runs (default 2).
 
 A single scenario:
 
 ```
 sumo-gui -c simulation_models/scenario_1_model/Configuration.sumocfg
 python simulation_models/scenario_2_model/RunSimulation.py --seed 1 --gui
-python tools/batch.py scenario_1_model scenario_12_model --seeds 1-3 --scale 1.1
+python simulation_models/scenario_3_model/RunSimulation.py --seed 1 --gui
+python tools/batch.py scenario_1_model scenario_3_model --seeds 1-3 --scale 1.1
 ```
 
-Scenarios 1, 4, 5, 6, 9 and 10 run directly in SUMO. The others need `RunSimulation.py` because the signals are controlled through TraCI. `--gui` opens sumo-gui with an aerial image as background. For the scenarios without TraCI, add `-g simulation_models/common/gui_settings.xml` to the `sumo-gui` command. Seeds are fixed (1 to 10) and shared by all scenarios. Output goes to `runs/` or to the folder in the environment variable `MMST_RUNS`, single TraCI runs to the subfolder `manual/`. Downloaded map tiles are stored in `.cache/tiles/` or in `MMST_TILES`.
+Scenario 1 runs directly in SUMO. Scenarios 2 and 3 need `RunSimulation.py` because the signals are controlled through TraCI. Opened directly in sumo-gui, they run without this control. `--gui` opens sumo-gui with an aerial image as background. For scenario 1, add `-g simulation_models/common/gui_settings.xml` to the `sumo-gui` command. Seeds are fixed (1 to 10) and shared by all scenarios. Output goes to `runs/` or to the folder in the environment variable `MMST_RUNS`, single TraCI runs to the subfolder `manual/`. Downloaded map tiles are stored in `.cache/tiles/` or in `MMST_TILES`.
 
 ## Repository structure
 
@@ -76,13 +73,17 @@ demand_model_data/
 simulation_models/
   network_source/                 OSM extract, patch files, network build, signal plans
   common/                         TraCI controllers, GUI settings
-  scenario_1_model ... scenario_12_model
-simulation_output/                compressed output of seed 1 for each scenario
+  scenario_1_model/               base
+  scenario_2_model/               max-pressure control
+  scenario_3_model/               metering at the roundabout Gais
+  variants/                       further variants 4 to 13 (screening)
+simulation_output/                compressed output and log file of seed 1 for each scenario
 simulation_analysis/              parsers, indicators, tables, figures, notebook, results as CSV
 tools/                            scenario builder, calibration, batch runs, quality check, videos
 report/                           LaTeX source and report.pdf
 docs/                             decision log, network verification, calibration, screening, sensitivity, literature, validation
 media/                            videos and GIFs
+archive/                          earlier versions of the project, not needed
 ```
 
 ## Output and parsing
@@ -93,14 +94,17 @@ Each run folder holds:
 |---|---|---|
 | `tripinfo.xml` | one entry per vehicle: times, delay, stops, HBEFA4 emissions (seed-dependent) | `metrics.trips`, `metrics.kpis` |
 | `edgedata.xml` | speed, density and waiting time per edge and 15 min | `figures.mfd`, heat map video |
-| `detectors.xml` | induction loops at the count stations, 15 min | `metrics.detector_counts` (GEH) |
+| `detectors.xml` | induction loops at the count stations (`st_*`) and of the metering control (`al_*`), 15 min | `metrics.detector_counts` (GEH) |
 | `summary.xml` | vehicles running and waiting over time | inspection |
 | `stats.xml`, `log.txt` | teleports, collisions, emergency braking, warnings | `metrics.safety`, `tools/check_run.py` |
+| `control.csv` | scenario 3 only: measured occupancy, metering rate and green times per cycle | `figures.fig_control` |
 | `kpi.json` | all indicators of the run | `tools/batch.py` collects them in `simulation_analysis/results/runs.csv` |
 
-`simulation_analysis/tables.py` computes means, 95 % confidence intervals and paired t-tests over common seeds. `figures.py` draws all report figures, and `report_figures.ipynb` runs both step by step. Delay is the time loss plus the waiting time before entering the network, for all trips planned to depart between 06:00 and 09:00. Space-time diagrams and videos use trajectories recorded by `tools/record.py`, which are not stored here because of their size.
+`simulation_analysis/tables.py` computes means, 95 % confidence intervals and paired t-tests over common seeds. `compare.py` extracts the delay over time, per entry and the queue at Gais from the raw runs. `figures.py` draws all report figures, and `report_figures.ipynb` runs both step by step. Delay is the time loss plus the waiting time before entering the network, for all trips planned to depart between 06:00 and 09:00. Space-time diagrams and videos use trajectories recorded by `tools/record.py`, which are not stored here because of their size.
 
 ## Videos
+
+The videos compare the base with **variant 12** (max-pressure and bypass, demand +10 %), not with scenario 2 or 3. The drone flight shows the base.
 
 | | |
 |---|---|
@@ -109,11 +113,11 @@ Each run folder holds:
 | ![Time-lapse](media/timelapse_network.gif) | ![Drone](media/drone_flight.gif) |
 | Time-lapse of the peak hour ([mp4](media/timelapse_network.mp4)) | Drone flight ([mp4](media/drone_flight.mp4)) |
 
-Split-screen drive in full: [follow_cam_split.mp4](media/follow_cam_split.mp4).
+Split-screen drive of the same trip: [follow_cam_split.mp4](media/follow_cam_split.mp4).
 
 ## Limitations
 
-Signal plans are assumed. Pedestrians, cyclists, buses and the railway crossing are not modelled. Six gates and the neighbourhood traffic rest on the national model and on assumed trip rates. Routes stay fixed at today's equilibrium in all scenarios except 10. See the report and `docs/decision_log.md`.
+Signal plans are assumed. Pedestrians, cyclists, buses and the railway crossing are not modelled. Six gates and the neighbourhood traffic rest on the national model and on assumed trip rates. Routes stay fixed at today's equilibrium. The metering signals of scenario 3 do not exist today. See the report and `docs/decision_log.md`.
 
 ## Sources
 

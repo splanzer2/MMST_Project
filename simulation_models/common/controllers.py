@@ -5,6 +5,8 @@ MaxPressure    Varaiya (2013): every STEP seconds the stage with the largest pre
 SOTL           self-organising control after Gershenson (2005): the red approaches accumulate waiting vehicles x time, a threshold triggers the switch,
                platoons that are about to cross are not cut.
 RoundaboutMeter part-time metering of two entries of the Gais roundabout (Akcelik 2005) driven by the queue on Industriestrasse.
+AlineaMeter    ramp metering law ALINEA (Papageorgiou et al. 1991) at the same two entries: an integral regulator keeps the occupancy measured on
+               Industriestrasse at a target value. Only induction loops are used, all defined in AdditionalFiles.xml.
 Gating         perimeter control (Keyvan-Ekbatani et al. 2012): PI regulator on the number of vehicles in the protected centre sets the maximum
                green of the inflow from Aaretalstrasse at the Rohrerstrasse signal; upstream storage is protected by a queue override.
 """
@@ -101,6 +103,29 @@ class RoundaboutMeter:
             m = self.active and x in self.tls; ch = "G" if not m or ph < self.g - 2 else ("y" if ph < self.g else "r"); self.S.trafficlight.setRedYellowGreenState(x, self.state(x, ch))
         self.time_active += self.active
 
+class AlineaMeter:
+    """r(k) = r(k-1) + K * (target - occupancy(k)), once per cycle; r is the metering rate per lane [veh/h], green = r / SAT * CYCLE.
+    al_ind        loop on Industriestrasse before the yield line: the occupancy to be regulated
+    al_hbs/al_buc loops upstream of the metered entries: if the queue reaches one of them, this entry is not metered in the next cycle"""
+    ENTRY = {"hbs": ("2215465379", ("-294875374",)), "buc": ("8440238672", ("-1167955369#0",))}      # signal and metered approach; the exits always have green
+    SAT, YELLOW, MIN_GREEN, MIN_RED = 1800.0, 3, 6, 4
+    def __init__(self, S, net, target=20.0, K=20.0, cycle=30, rmin=900.0, override=50.0, entries=("hbs", "buc")):
+        self.S, self.target, self.K, self.C, self.rmin, self.override, self.entries = S, target, K, cycle, rmin, override, entries; self.r = self.SAT; self.t0 = None; self.log = []
+        self.occ = {d: 0.0 for d in ("al_ind", "al_hbs", "al_buc")}; self.n = 0; self.green = {e: cycle for e in self.ENTRY}; self.links = {}
+        for e, (tls, app) in self.ENTRY.items(): self.links[e] = [bool(c) and c[0][0].rsplit("_", 1)[0] in app for c in S.trafficlight.getControlledLinks(tls)]
+    def step(self, t):
+        for d in self.occ: self.occ[d] += self.S.inductionloop.getLastStepOccupancy(d)
+        self.n += 1
+        if self.t0 is None or t - self.t0 >= self.C:                                                     # 1 observe, 2 decide
+            o = {d: v/self.n for d, v in self.occ.items()}; self.occ = dict.fromkeys(self.occ, 0.0); self.n = 0; self.t0 = t
+            self.r = min(self.SAT, max(self.rmin, self.r + self.K*(self.target - o["al_ind"])))
+            g = max(self.MIN_GREEN, int(round(self.r/self.SAT*self.C)))
+            for e in self.ENTRY: self.green[e] = self.C if e not in self.entries or g > self.C - self.YELLOW - self.MIN_RED or o["al_" + e] > self.override else g
+            self.log.append((t, o["al_ind"], self.r, self.green["hbs"], self.green["buc"]))
+        for e, (tls, _) in self.ENTRY.items():                                                           # 3 act
+            c, g = t - self.t0, self.green[e]; ch = "G" if g >= self.C or c < g else ("y" if c < g + self.YELLOW else "r")
+            self.S.trafficlight.setRedYellowGreenState(tls, "".join(ch if m else "G" for m in self.links[e]))
+
 class Gating:
     def __init__(self, S, net, target=130, kp=.25, ki=.04, period=75, gmin=20, gmax=57, qmax=45):
         self.S, self.target, self.kp, self.ki, self.T, self.gmin, self.gmax, self.qmax = S, target, kp, ki, period, gmin, gmax, qmax; self.g = gmax; self.prev = None; self.next = 0
@@ -137,3 +162,5 @@ def main(scen_dir, make, argv=None):
         if t == int(t):
             for c in C: c.step(t)
     S.close()
+    for c in C:
+        if isinstance(c, AlineaMeter): open(f"{out}/control.csv", "w").write("time,occupancy,rate,green_hbs,green_buc\n" + "".join(f"{t:.0f},{o:.1f},{r:.0f},{a},{b}\n" for t, o, r, a, b in c.log))

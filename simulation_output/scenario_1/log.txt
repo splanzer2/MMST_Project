@@ -1,0 +1,30 @@
+Loading net-file from 'simulation_models/scenario_1_model/Network.net.xml' ... done (28ms).
+Loading additional-files from 'runs/scenario_1/seed1/add.xml' ... done (2ms).
+Loading additional-files from 'runs/scenario_1/seed1/ed.add.xml' ... done (0ms).
+Loading route-files incrementally from 'simulation_models/scenario_1_model/Demand.xml'
+Loading done.
+Simulation version 1.29.0 started with time: 20700.00.
+Warning: Vehicle 'S10_20700.5' performs emergency braking on lane ':1801869289_0_0' with decel=9.00, wished=4.50, severity=1.00, time=21360.50.
+Warning: Vehicle 'S10_26100.3' performs emergency braking on lane ':1801869289_0_0' with decel=9.00, wished=4.50, severity=1.00, time=26300.50.
+Warning: Vehicle 'MUE_27900.27' performs emergency braking on lane ':14108404965_2_0' with decel=9.00, wished=4.50, severity=1.00, time=28135.50.
+Warning: Vehicle 'S10_27900.1' performs emergency braking on lane ':1801869289_0_0' with decel=9.00, wished=4.50, severity=1.00, time=28166.00.
+Warning: Vehicle 'BUC_30600.23' performs emergency braking on lane '326162533_1' with decel=9.00, wished=4.50, severity=1.00, time=30861.00.
+Simulation ended at time: 34200.00.
+Reason: The final simulation step has been reached.
+Performance:
+ Duration: 90.77s
+ Real time factor: 148.726
+ UPS: 68592.909630
+Vehicles:
+ Inserted: 16267
+ Running: 0
+ Waiting: 0
+ Emergency Braking: 5
+Statistics (avg of 16267):
+ RouteLength: 1868.49
+ Speed: 9.84
+ Duration: 191.38
+ WaitingTime: 21.05
+ TimeLoss: 51.06
+ DepartDelay: 0.88
+ DepartDelayWaiting: 0.00

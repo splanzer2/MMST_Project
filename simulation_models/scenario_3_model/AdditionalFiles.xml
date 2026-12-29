@@ -111,5 +111,8 @@
     <inductionLoop id="st_1004_R2_0" lane="-4725807#1_0" pos="40.0" period="900" file="detectors.xml"/>
     <inductionLoop id="st_1389_R1_0" lane="784031102_0" pos="40.0" period="900" file="detectors.xml"/>
     <inductionLoop id="st_1389_R2_0" lane="-784031102_0" pos="40.0" period="900" file="detectors.xml"/>
-
+    <!-- control detectors: occupancy on Industriestrasse, queue override at both metered entries -->
+    <inductionLoop id="al_ind" lane="1288179076_0" pos="-60" period="900" file="detectors.xml"/>
+    <inductionLoop id="al_hbs" lane="-329745833_0" pos="20" period="900" file="detectors.xml"/>
+    <inductionLoop id="al_buc" lane="-1383642522_1" pos="20" period="900" file="detectors.xml"/>
 </additional>

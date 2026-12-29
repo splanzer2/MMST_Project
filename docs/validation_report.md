@@ -1,27 +1,30 @@
 # Validation report
 
-An independent reviewer (a separate AI agent that had not taken part in the work) checked the repository and the report on 29 December 2026 against `CourseDeliverables.md`, the feedback on the interim presentation, the acceptance criteria of the project and reproducibility. All defects were then corrected.
+State of 29 December 2026. An independent reviewer (a separate AI agent that had not taken part in the work) first checked an earlier version of the project, in which the bypass was the recommended solution. All defects found then were corrected (list below). After the change to the present three scenarios, the checks in the first two sections were repeated by script, but not by an independent reviewer.
 
 ## Acceptance criteria
 
-| Criterion | Target | Result | Status |
+| Criterion | Target | Result (scenarios 1 to 3) | Status |
 |---|---|---|---|
-| Teleports, ten seeds, base | 0 | 0 | met |
-| Collisions, ten seeds, base | 0 | 0 | met |
-| Emergency braking | 0 | 2 to 8 events per run (about 16 250 vehicles) | **not met, reported** |
-| Unserved vehicles | < 1 % | 0 | met |
-| GEH < 5 | at least 85 % of the hourly counts | 100 % of 39 values in every seed | met |
+| Teleports, ten seeds, demand of today | 0 | 0 in all 30 runs | met |
+| Collisions, ten seeds, demand of today | 0 | 0 in all 30 runs | met |
+| Teleports and collisions at +10 % | 0 | one teleport (scenario 3), one collision each in scenarios 2 and 3, 30 runs | **not met, reported** |
+| Emergency braking | 0 | 1 to 13 events per run up to +10 % demand | **not met, reported** |
+| Unserved vehicles | < 1 % | 0 up to +10 % demand. At +20 % the network breaks down in all scenarios | met up to +10 % |
+| GEH < 5 | at least 85 % of the hourly counts | 100 % of 39 values in every seed of the base | met |
 | Travel times against TomTom | plausible | 7.5 % mean error on six relations, largest -18.7 % | met |
-| Seeds for the finalists | at least 10 | 10 (today and +10 %), 5 (-20 and -10 %), 3 (+20 %) | met for the main results |
-| At least one TraCI scenario | 1 | 6 | met |
-| Feedback points 1 to 4 | visible in the report | sections 1, 2.3, 2.4 and 3.2 | met |
-| Report format | A4, 12 pt, 5 to 10 pages | A4, 12 pt, 9 pages including references, plus appendix. Compiled with Arial. LaTeX uses Liberation Sans (same metrics) where Arial is not installed. | met |
+| Number of seeds | at least 10 | 10 (today and +10 %), 5 (-20 and -10 %), 3 (+20 %) | met for the main results |
+| At least one TraCI scenario | 1 | 2 | met |
+| Report format | A4, 12 pt Arial, at most 15 pages | see `report/report.pdf` | met |
 
 ## Reproducibility
 
-The reviewer emptied a copy of the repository of all generated models, installed `requirements.txt` in a new environment and ran `python run_all.py --quick`. Demand, signal programs and networks were identical to the delivered files. All indicators of scenarios 1 and 12 (seed 1) were identical to `runs.csv` (mean delay 52.666 s and 47.595 s). All twelve configurations load without warnings. The quick run was repeated after the corrections below with the same result. The complete production, the OD estimation, the calibration and the videos were not repeated in the empty copy.
+* A copy of the repository without any generated model was built and run with `python run_all.py --quick` in a new Python environment (macOS). All 14 model files of the three scenarios were identical to the delivered files, and the mean delays of seed 1 were identical to `runs.csv`.
+* The 66 runs of scenarios 1 and 2 were repeated on macOS and compared with the earlier runs on Linux. 65 are identical, one differs by 1.3 s in the mean delay (scenario 2, seed 6, demand of today). `runs.csv` holds the new values.
+* The variants 4 to 13 were built again, with the same network and demand as before. Their runs were not repeated.
+* Not repeated: OD estimation, calibration, videos. The installation was not tested on Windows.
 
-## Defects found and corrected
+## Defects found and corrected in the earlier review
 
 | Defect | Correction |
 |---|---|
@@ -33,13 +36,12 @@ The reviewer emptied a copy of the repository of all generated models, installed
 | "SUMO defaults" included own values for truck length and impatience | Renamed to initial values |
 | Travel times in text and figure from different numbers of seeds | Ten seeds in both |
 | Statement on +20 % demand imprecise, missing significance in the screening table | Values and p-values added |
-| Three collisions at +10 % demand not reported | Reported in section 3.4 and in the decision log |
-| Finding of the canton on the Kreuzplatz not discussed | Added in section 3.1 |
+| Three collisions at +10 % demand not reported | Reported in the report and in the decision log |
+| Finding of the canton on the Kreuzplatz not discussed | Added in section 3.1 of the report |
 | Truck shares of stations 1624 and 3050 are imputed | Marked in `counts_2025_dwv.csv` |
 | Local paths in network headers and sample output | Removed |
 
 ## Open points
 
 * Street View was not used for the network check, see `network_verification.md`.
-* The repository address and QR code in the report have to match the final repository (`\repo` in `report/main.tex`).
-* The self-reflection has to be written by the group.
+* The value of 860 veh/h for the metered inflow from Rohrerstrasse (cantonal report, p. 72) was not checked a second time.

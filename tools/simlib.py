@@ -2,7 +2,7 @@
 import os, subprocess, sys, gzip, shutil
 import sumolib, sumo
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.join(HERE, "..")
-os.environ.setdefault("SUMO_HOME", sumo.SUMO_HOME)
+os.environ["SUMO_HOME"] = sumo.SUMO_HOME      # always the pinned package, not a system installation
 sys.path[:0] = [os.path.join(ROOT, "demand_model_data/od_matrix_estimation"), os.path.join(ROOT, "simulation_models/network_source")]
 import signals
 BEGIN, END, EVAL0, EVAL1 = 20700, 34200, 21600, 32400     # 05:45 warm-up start, 09:30 end, evaluation of departures 06:00 to 09:00

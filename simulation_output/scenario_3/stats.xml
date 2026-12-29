@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <statistics xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/statistic_file.xsd">
-    <performance clockBegin="1798491599.27" clockEnd="1798491750.31" clockDuration="151.04" traciDuration="570.10" realTimeFactor="226.42" vehicleUpdatesPerSecond="41356.31" personUpdatesPerSecond="0.00" begin="0.00" end="34200.00" duration="34200.00"/>
+    <performance clockBegin="1798553544.62" clockEnd="1798553617.54" clockDuration="72.92" traciDuration="38.68" realTimeFactor="469.01" vehicleUpdatesPerSecond="85612.67" personUpdatesPerSecond="0.00" begin="0.00" end="34200.00" duration="34200.00"/>
     <vehicles loaded="16267" inserted="16267" running="0" waiting="0"/>
     <teleports total="0" jam="0" yield="0" wrongLane="0"/>
     <safety collisions="0" emergencyStops="0" emergencyBraking="4"/>
     <persons loaded="0" running="0" jammed="0"/>
     <personTeleports total="0" abortWait="0" wrongDest="0"/>
-    <vehicleTripStatistics count="16267" routeLength="1868.49" speed="9.82" duration="192.00" waitingTime="21.48" timeLoss="51.69" departDelay="0.85" departDelayWaiting="0.00" totalTravelTime="3123311.00" totalDepartDelay="13915.32"/>
+    <vehicleTripStatistics count="16267" routeLength="1868.49" speed="9.82" duration="191.88" waitingTime="21.32" timeLoss="51.57" departDelay="0.86" departDelayWaiting="0.00" totalTravelTime="3121395.00" totalDepartDelay="14039.32"/>
     <pedestrianStatistics number="0" routeLength="0.00" duration="0.00" timeLoss="0.00"/>
     <rideStatistics number="0"/>
     <transportStatistics number="0"/>

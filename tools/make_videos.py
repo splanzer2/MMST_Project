@@ -7,7 +7,8 @@ from pyproj import Transformer
 from swisstopo import get, merc
 cv2.setNumThreads(2)
 RUNS = os.environ.get("MMST_RUNS", os.path.join(ROOT, "runs")); OUT = os.path.join(ROOT, "media"); FPS = 30; W, H = 1920, 1080
-SCALE, BEST = 1.1, 12; NAME = {1: "Base", 12: "Max-pressure + bypass", 4: "Gais bypass", 2: "Max-pressure"}
+SCALE, BEST = 1.1, 12      # the videos compare the base with variant 12, needs build_all.py --variants
+NAME = {1: "Base", 12: "Max-pressure + bypass", 4: "Gais bypass", 2: "Max-pressure"}
 FB = "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf"; FR = "/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf"
 if not os.path.exists(FB): FB, FR = "arialbd.ttf", "arial.ttf"
 
@@ -26,7 +27,7 @@ def speedcol(v):
 class World:
     """aerial image and network in one pixel frame"""
     def __init__(self, k, z=19, box_=(8.0445, 47.3885, 8.0790, 47.4045), dark=.82):
-        self.net = sumolib.net.readNet(os.path.join(ROOT, f"simulation_models/scenario_{k}_model/Network.net.xml"), withPrograms=True); im, ext = get(*box_, z); self.bg = cv2.convertScaleAbs(cv2.cvtColor(np.asarray(im), cv2.COLOR_RGB2BGR), alpha=dark); self.px = (ext[1]-ext[0])/self.bg.shape[1]
+        self.net = sumolib.net.readNet(os.path.join(ROOT, "simulation_models", "" if k < 4 else "variants", f"scenario_{k}_model/Network.net.xml"), withPrograms=True); im, ext = get(*box_, z); self.bg = cv2.convertScaleAbs(cv2.cvtColor(np.asarray(im), cv2.COLOR_RGB2BGR), alpha=dark); self.px = (ext[1]-ext[0])/self.bg.shape[1]
         P = [n.getCoord()[:2] for n in self.net.getNodes()]; M = [merc(*self.net.convertXY2LonLat(*p)) for p in P]; A = np.c_[np.array(P), np.ones(len(P))]; Q = np.c_[(np.array(M)[:, 0]-ext[0])/self.px, (ext[3]-np.array(M)[:, 1])/self.px]; self.A = np.linalg.lstsq(A, Q, rcond=None)[0].T; self.mpp = self.px*math.cos(math.radians(47.396))
     def w2p(self, xy): return np.asarray(xy, float) @ self.A[:, :2].T + self.A[:, 2]
 class Traffic:

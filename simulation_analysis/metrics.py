@@ -20,6 +20,7 @@ def trips(out, emissions=False):
 def detector_counts(out):
     v = {}
     for _, i in etree.iterparse(f"{out}/detectors.xml", tag="interval"):
+        if not i.get("id").startswith("st_"): continue      # control loops of scenario 3
         _, s, r, _ = i.get("id").split("_"); k = ((s, r), "%02d" % int(float(i.get("begin"))//3600)); v[k] = v.get(k, 0) + float(i.get("nVehContrib")); i.clear()
     C = counts(); return pd.DataFrame([dict(station=s, direction=r, hour=h, counted=c["h"][h], simulated=v.get(((s, r), h), 0)) for (s, r), c in C.items() for h in HOURS]).assign(geh=lambda d: geh(d.simulated, d.counted))
 

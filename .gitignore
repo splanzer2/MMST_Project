@@ -24,5 +24,8 @@ report/*.xdv
 # files written by a direct run in a scenario folder
 simulation_models/network_source/netconvert.log
 simulation_models/scenario_*_model/detectors.xml
+simulation_models/variants/scenario_*_model/detectors.xml
 simulation_models/scenario_*_model/output/
 .cache/
+# PNG copies for the notebook
+report/figures/fig_*.png
