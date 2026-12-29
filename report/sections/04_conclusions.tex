@@ -1,11 +1,15 @@
 \section{Conclusions}
-\label{sec:conclusions}
+\textbf{Guidance for the decision.} The model shows where the network fails first and which type of measure helps. This is enough to justify a preliminary study of the bypass and a pilot of adaptive control. It is not enough for a final design. Today's gain of 7~s per trip is small, so the case for construction rests on expected growth or on days with more traffic.
 
-\subsection{Guidance for the decision}
-\todo{How does the model support a decision for the case study problem?}
+\textbf{Limitations.}
+\begin{itemize}
+\item Signal plans are assumed. With the real plans the base delay and the benefit of max-pressure would change.
+\item Pedestrians, cyclists, buses and the railway crossing at the Nordring are missing. Pedestrian crossings could reduce the benefit of the bypass.
+\item Routes stay fixed at today's equilibrium. The base delay at higher demand is therefore probably too high, as the route guidance result suggests.
+\item The counts fix volumes, but not who travels from where to where. No other OD structure was tested. Six gates and all neighbourhood trips rest on models and assumed rates. TomTom gives one typical value per relation without a spread.
+\item We did not check whether the land for the bypass is available, nor its cost and safety.
+\end{itemize}
 
-\subsection{Limitations}
-\todo{Limitations of the simulation model (data, calibration and validation, simplifications, number of seeds).}
+\textbf{Future work.} The next steps are the real signal plans and turning counts at the Kreuzplatz and at Gais, pedestrian and bus demand with priority for buses, and a new equilibrium for every scenario. The evening peak should also be tested before a decision.
 
-\subsection{Future work}
-\todo{Improvements and extensions given more time and data.}
+\begin{minipage}{0.80\linewidth}\textbf{Videos and code.} The repository contains all data, scripts, twelve scenarios and five videos in the folder \texttt{media}: a split-screen drive through the bottleneck, a drone flight, a time-lapse, the Kreuzplatz in detail and an animated speed map. \url{\repo}\end{minipage}\hfill\begin{minipage}{0.16\linewidth}\raggedleft\qrcode[height=2.1cm]{\repo}\end{minipage}

@@ -1,0 +1,6 @@
+<viewsettings>
+    <scheme name="real world"/>
+    <delay value="50"/>
+    <viewport zoom="900" x="700" y="330"/>
+    <decals><decal file="background.jpg" centerX="1146.30" centerY="707.25" centerZ="0" width="2926.56" height="2101.26" rotation="0"/></decals>
+</viewsettings>

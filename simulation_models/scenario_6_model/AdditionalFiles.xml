@@ -1,0 +1,113 @@
+<additional>
+    <tlLogic id="KP" type="actuated" programID="retimed" offset="0">
+        <param key="max-gap" value="2.0"/>
+        <phase duration="12" minDur="12" maxDur="37" state="GGrrrGGrr"/>
+        <phase duration="3" state="yyrrryyrr"/>
+        <phase duration="2" state="rrrrrrrrr"/>
+        <phase duration="12" minDur="12" maxDur="26" state="rrGGGrrrG"/>
+        <phase duration="3" state="rrGyyrrry"/>
+        <phase duration="2" state="rrGrrrrrr"/>
+        <phase duration="8" minDur="8" maxDur="12" state="rrGrrGrGr"/>
+        <phase duration="3" state="rryrrGryr"/>
+        <phase duration="2" state="rrrrrGrrr"/>
+    </tlLogic>
+    <tlLogic id="FE" type="actuated" programID="retimed" offset="0">
+        <param key="max-gap" value="2.0"/>
+        <phase duration="12" minDur="12" maxDur="37" state="GGGrr"/>
+        <phase duration="3" state="GGyrr"/>
+        <phase duration="2" state="GGrrr"/>
+        <phase duration="8" minDur="8" maxDur="18" state="GGrGG"/>
+        <phase duration="3" state="GGryy"/>
+        <phase duration="2" state="GGrrr"/>
+    </tlLogic>
+    <tlLogic id="TR" type="actuated" programID="retimed" offset="0">
+        <param key="max-gap" value="2.0"/>
+        <phase duration="10" minDur="10" maxDur="22" state="GGGrrrrrr"/>
+        <phase duration="3" state="yyyrrrrrr"/>
+        <phase duration="2" state="rrrrrrrrr"/>
+        <phase duration="8" minDur="8" maxDur="15" state="rrrrrrGGG"/>
+        <phase duration="3" state="rrrrrryyy"/>
+        <phase duration="2" state="rrrrrrrrr"/>
+        <phase duration="7" minDur="7" maxDur="11" state="rrrGGGrrr"/>
+        <phase duration="3" state="rrryyyrrr"/>
+        <phase duration="2" state="rrrrrrrrr"/>
+    </tlLogic>
+    <tlLogic id="1773338881" type="actuated" programID="retimed" offset="0">
+        <param key="max-gap" value="2.0"/>
+        <phase duration="10" minDur="10" maxDur="35" state="Grr"/>
+        <phase duration="3" state="yrr"/>
+        <phase duration="2" state="rrr"/>
+        <phase duration="10" minDur="10" maxDur="21" state="rGG"/>
+        <phase duration="3" state="ryy"/>
+        <phase duration="2" state="rrr"/>
+    </tlLogic>
+    <tlLogic id="484265466" type="actuated" programID="retimed" offset="0">
+        <param key="max-gap" value="2.0"/>
+        <phase duration="15" minDur="15" maxDur="29" state="rGG"/>
+        <phase duration="3" state="ryy"/>
+        <phase duration="2" state="rrr"/>
+        <phase duration="8" minDur="8" maxDur="26" state="Grr"/>
+        <phase duration="3" state="yrr"/>
+        <phase duration="2" state="rrr"/>
+    </tlLogic>
+    <tlLogic id="AA" type="actuated" programID="retimed" offset="0">
+        <param key="max-gap" value="2.0"/>
+        <phase duration="15" minDur="15" maxDur="51" state="GrrG"/>
+        <phase duration="3" state="yrry"/>
+        <phase duration="2" state="rrrr"/>
+        <phase duration="6" minDur="6" maxDur="10" state="rGGr"/>
+        <phase duration="3" state="ryyr"/>
+        <phase duration="2" state="rrrr"/>
+    </tlLogic>
+    <tlLogic id="1788501083" type="actuated" programID="retimed" offset="0">
+        <param key="max-gap" value="2.0"/>
+        <phase duration="15" minDur="15" maxDur="51" state="rrGGgg"/>
+        <phase duration="3" state="rryyyy"/>
+        <phase duration="2" state="rrrrrr"/>
+        <phase duration="8" minDur="8" maxDur="12" state="GGrrrr"/>
+        <phase duration="3" state="yyrrrr"/>
+        <phase duration="2" state="rrrrrr"/>
+    </tlLogic>
+    <tlLogic id="29863687" type="actuated" programID="retimed" offset="0">
+        <param key="max-gap" value="2.0"/>
+        <phase duration="12" minDur="12" maxDur="39" state="rrGG"/>
+        <phase duration="3" state="rryy"/>
+        <phase duration="2" state="rrrr"/>
+        <phase duration="8" minDur="8" maxDur="16" state="GGrr"/>
+        <phase duration="3" state="yyrr"/>
+        <phase duration="2" state="rrrr"/>
+    </tlLogic>
+    <tlLogic id="IR" type="actuated" programID="retimed" offset="0">
+        <param key="max-gap" value="2.0"/>
+        <phase duration="8" minDur="8" maxDur="12" state="rrrGGGGGGrrrrGGG"/>
+        <phase duration="3" state="rrryyyyyyrrrrGGG"/>
+        <phase duration="2" state="rrrrrrrrrrrrrGGG"/>
+        <phase duration="10" minDur="10" maxDur="26" state="GGGrrrrrrrrrrGGG"/>
+        <phase duration="3" state="yyyrrrrrrrrrrGyy"/>
+        <phase duration="2" state="rrrrrrrrrrrrrGrr"/>
+        <phase duration="7" minDur="7" maxDur="25" state="rrrGGGGGGGGrrGrr"/>
+        <phase duration="3" state="rrrGGGGGGyyrryrr"/>
+        <phase duration="2" state="rrrGGGGGGrrrrrrr"/>
+        <phase duration="7" minDur="7" maxDur="11" state="rrrGGGGGGrrGGrrr"/>
+        <phase duration="3" state="rrrGGGGGGrryyrrr"/>
+        <phase duration="2" state="rrrGGGGGGrrrrrrr"/>
+    </tlLogic>
+    <!-- induction loops at the cantonal count stations -->
+    <inductionLoop id="st_1392_R1_0" lane="186152553_0" pos="7.7" period="900" file="detectors.xml"/>
+    <inductionLoop id="st_1392_R1_1" lane="186152553_1" pos="7.7" period="900" file="detectors.xml"/>
+    <inductionLoop id="st_1392_R2_0" lane="27527860_0" pos="40.0" period="900" file="detectors.xml"/>
+    <inductionLoop id="st_1392_R2_1" lane="27527860_1" pos="40.0" period="900" file="detectors.xml"/>
+    <inductionLoop id="st_3050_R1_0" lane="37721792_0" pos="26.4" period="900" file="detectors.xml"/>
+    <inductionLoop id="st_3011_R1_0" lane="342552525_0" pos="40.0" period="900" file="detectors.xml"/>
+    <inductionLoop id="st_3011_R2_0" lane="-342552525_0" pos="40.0" period="900" file="detectors.xml"/>
+    <inductionLoop id="st_1624_R1_0" lane="-1167955365_0" pos="9.4" period="900" file="detectors.xml"/>
+    <inductionLoop id="st_1624_R1_1" lane="-1167955365_1" pos="9.4" period="900" file="detectors.xml"/>
+    <inductionLoop id="st_1624_R2_0" lane="1167955365_0" pos="9.7" period="900" file="detectors.xml"/>
+    <inductionLoop id="st_1047_R1_0" lane="337468647_0" pos="40.0" period="900" file="detectors.xml"/>
+    <inductionLoop id="st_1047_R2_0" lane="-337468647_0" pos="40.0" period="900" file="detectors.xml"/>
+    <inductionLoop id="st_1004_R1_0" lane="4725807#1_0" pos="40.0" period="900" file="detectors.xml"/>
+    <inductionLoop id="st_1004_R2_0" lane="-4725807#1_0" pos="40.0" period="900" file="detectors.xml"/>
+    <inductionLoop id="st_1389_R1_0" lane="784031102_0" pos="40.0" period="900" file="detectors.xml"/>
+    <inductionLoop id="st_1389_R2_0" lane="-784031102_0" pos="40.0" period="900" file="detectors.xml"/>
+
+</additional>

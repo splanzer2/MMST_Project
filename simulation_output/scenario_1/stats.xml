@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<statistics xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/statistic_file.xsd">
+    <performance clockBegin="1798489178.55" clockEnd="1798489235.90" clockDuration="57.36" traciDuration="138.50" realTimeFactor="235.37" vehicleUpdatesPerSecond="108554.41" personUpdatesPerSecond="0.00" begin="20700.00" end="34200.00" duration="13500.00"/>
+    <vehicles loaded="16267" inserted="16267" running="0" waiting="0"/>
+    <teleports total="0" jam="0" yield="0" wrongLane="0"/>
+    <safety collisions="0" emergencyStops="0" emergencyBraking="5"/>
+    <persons loaded="0" running="0" jammed="0"/>
+    <personTeleports total="0" abortWait="0" wrongDest="0"/>
+    <vehicleTripStatistics count="16267" routeLength="1868.49" speed="9.84" duration="191.38" waitingTime="21.05" timeLoss="51.06" departDelay="0.88" departDelayWaiting="0.00" totalTravelTime="3113123.50" totalDepartDelay="14235.82"/>
+    <pedestrianStatistics number="0" routeLength="0.00" duration="0.00" timeLoss="0.00"/>
+    <rideStatistics number="0"/>
+    <transportStatistics number="0"/>
+</statistics>

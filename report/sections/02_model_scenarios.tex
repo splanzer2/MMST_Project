@@ -1,98 +1,59 @@
-\section{Model \& Scenarios}
-\label{sec:model}
+\section{Model and scenarios}
+\subsection{Simulation setup}
+We use SUMO 1.29.0 [3] with a time step of 0.5~s, which is shorter than the calibrated time gap of 0.81~s. Each run covers 05:45 to 09:30. The first 15~min fill the network, and all trips planned to depart between 06:00 and 09:00 are evaluated. Three sources are random: departure times (exponential headways), vehicle type and desired speed, and driver imperfection. All follow one seed per run, and scenarios are compared with the same seeds. We use three seeds for the screening and ten for the finalists, where the 95~\% confidence interval of the base delay is 2.7~\% of the mean. The scenarios with adaptive control run through TraCI, the others in SUMO alone.
 
-\subsection{General simulation setup}
-\label{sec:setup}
-
-All simulations are carried out with the microscopic traffic simulator SUMO \citep{Lopez2018}, version \todo{version}, using the Krauss car-following model \citep{Krauss1998} unless stated otherwise.
-
-\paragraph{Discrete simulation time step.}
-\todo{Step length, e.g.\ \texttt{--step-length 1.0}\,s, and why.}
-
-\paragraph{Simulation period.}
-\todo{Morning peak, evening peak or whole day. The period must be at least three hours, including a warm-up phase.}
-
-\paragraph{Stochasticity and random seeds.}
-\todo{Where does randomness enter (vehicle insertion, driver imperfection \texttt{sigma}, speed factor distribution, route choice)? Which seeds were used and how many replications per scenario?}
+Each run writes \texttt{tripinfo}, \texttt{summary}, \texttt{edgeData}, induction loop and statistics files. Our own Python parsers turn them into delay, travel time, stops, queues, a macroscopic fundamental diagram (MFD) and HBEFA4 emissions. Trajectories of the peak hour give the space-time diagrams and videos. \emph{Delay} is the time loss against free driving plus the waiting time before entering the network.
 
 \subsection{Network}
-\label{sec:network}
+The network (Figure~\ref{fig:map}) comes from OpenStreetMap. It contains all main and connecting roads around the seven count stations, including the Rohr interchange of the motorway link. Side roads are kept as stubs of up to 70~m, so that neighbourhood traffic enters at real junctions. We compared all signalised and complex junctions with the SWISSIMAGE aerial image and corrected lanes, turns and bus lanes with patch files. The result has 212 nodes, nine signal controllers, ten gates and 25 neighbourhood accesses. The real signal plans are not public. We assume conflict-free stages with 3~s yellow, 2~s all-red, minimum greens that cover the crossings, and actuated control. A Webster fixed-time plan (scenario~5) fits the observed travel times worse, with a mean error of 10.6~\% against 8.2~\% over three seeds.
 
-\begin{figure}[htb]
-  \centering
-  \figplaceholder{0.9\textwidth}{Network map (screenshot from \texttt{sumo-gui}, at least five intersections)}
-  \caption{Illustration of the simulated network. \todo{caption}}
-  \label{fig:network}
-\end{figure}
+\begin{figure}[t]\centering\includegraphics[width=\linewidth]{fig_map.pdf}\caption{Network model with gates, neighbourhood accesses, count stations and signal controllers. Background: swisstopo.}\label{fig:map}\end{figure}
 
-\todo{Source of the network (self-designed, OpenStreetMap import with \texttt{netconvert}, other) and manual corrections (lanes, speed limits, signal plans, connections).}
+Vehicles use 1005 routes, one to four per origin-destination pair. Table~\ref{tab:routes} lists how many start and end at each access.
 
-\subsection{Demand model}
-\label{sec:demand}
+\begin{table}[t]\centering\caption{Number of routes starting (S) and ending (E) at each access. Bold: gates, others: neighbourhood accesses. A dash means that the direction does not exist.}\label{tab:routes}
+\footnotesize\setlength{\tabcolsep}{2.5pt}\begin{tabular}{@{}lrr@{\hspace{6pt}}lrr@{\hspace{6pt}}lrr@{}}\toprule
+Access & S & E & Access & S & E & Access & S & E \\\midrule
+\csname @@input\endcsname sections/table_routes.tex \end{tabular}\end{table}
 
-\paragraph{Data and assumptions.}
-\todo{Describe the data used for demand (counts, OD matrix, surveys) and the assumptions made. Links to sources are listed in \path{demand_model_data/}.}
+\subsection{Demand}
+\textbf{Data.} The basis is the 2025 weekday counts of the Canton of Aargau at seven stations, with 13 directions, hourly volumes and heavy vehicle shares [4]. Four of the ten gates are counted. The other six get a prior from the national transport model NPVM [5], multiplied by 1.25. At the seven stations the counts are 1.64 times the NPVM volumes, with ratios between 1.25 and 2.32. We use the lowest ratio as a cautious assumption and test 1.0 to 1.64 in Section~3.4. Neighbourhood trips get a prior from residents and jobs per hectare [6]. We assume 0.08 car trips per resident and 0.12 per job in the peak hour, with 25~\% in the opposite direction. On roads without a station, eight sections get soft two-way NPVM targets, also multiplied by 1.25. The inflow from Rohrerstrasse to the Kreuzplatz gets 900~veh/h, assumed slightly above the 860~veh/h to which the canton meters it [2].
 
-\paragraph{Vehicle types.}
-\Cref{tab:vtypes} lists the vehicle types with their behavioural parameters.
+\textbf{OD matrix and routes.} We compared five approaches (Table~\ref{tab:dem}). Four of them end in gridlock, because they balance only the gate totals or place trips on arbitrary routes to match the counts. We chose generalised least squares: the matrix must reproduce all counts and stay close to the priors. In the start matrix all pairs have the weight 1, except 0.1 for six pairs of gates that are normally linked outside the perimeter and 0.3 between neighbourhoods, where many people walk or cycle (assumptions). Counts have priority, so the result deviates by 14 to 43~\% from the eight NPVM targets. The routes come from a stochastic user equilibrium with up to three routes per pair and iteration, solved by successive averages with simulated travel times. After five iterations only 0.7~\% of the trips changed route. The result is 4559, 5981 and 5027 trips in the three hours. In the peak hour, 58~\% cross the network, 25~\% end in a neighbourhood, 16~\% start in one and 1~\% stay inside. The profile inside each hour is interpolated in 15~min steps.
 
-\begin{table}[htb]
-  \centering
-  \caption{Vehicle types and behavioural parameters. \todo{adapt values}}
-  \label{tab:vtypes}
-  \small\setlength{\tabcolsep}{4pt}
-  \begin{tabular}{lrrrrrrr}
-    \toprule
-    Type & Share [\%] & Length [m] & Acc. [m/s$^2$] & Dec. [m/s$^2$] & $\tau$ [s] & $\sigma$ [-] & minGap [m] \\
-    \midrule
-    passenger & \todo{} & 4.5 & 2.9 & 4.5 & 1.0 & 0.5 & 2.5 \\
-    truck     & \todo{} & 12.0 & 1.3 & 4.0 & 1.2 & 0.5 & 2.5 \\
-    bus       & \todo{} & 12.0 & 1.2 & 4.0 & 1.2 & 0.5 & 2.5 \\
-    \bottomrule
-  \end{tabular}
-\end{table}
+\begin{table}[t]\centering\caption{Demand approaches, one seed (chosen approach: mean of three). Teleports are vehicles removed by SUMO after blocking for 300~s. Not entered: vehicles still waiting outside at 09:30. Made before the calibration.}\label{tab:dem}
+\footnotesize\begin{tabular}{@{}lrrrr@{}}\toprule
+Approach & Teleports & Not entered & GEH below 5 & Delay [s] \\\midrule
+Furness, shortest path & 1140 & 7271 & 28~\% & 3240 \\
+\texttt{routeSampler} & 0 & 8323 & 23~\% & 2339 \\
+Entropy method, shortest path & 1183 & 7954 & 28~\% & 3528 \\
+Furness, \texttt{duaIterate} & 813 & 6410 & 31~\% & 1827 \\
+\textbf{Least squares, equilibrium} & 0 & 0 & 100~\% & 50 \\
+\bottomrule\end{tabular}\end{table}
 
-\paragraph{Demand profile.}
-\todo{Flow definitions or OD matrix over time (hourly profile, figure or table).}
+\textbf{Vehicle types.} The counts only separate heavy vehicles, so two types are enough: cars including vans and motorcycles (96.2~\%, on average 15\,630 per run) and trucks (3.8~\%, 610 per run). The truck share is measured at three gates (3.6 to 5.1~\%). We assume 4.3~\% on Buchserstrasse, 4~\% at the other gates and 2~\% in the neighbourhoods.
 
-\paragraph{Routing strategy.}
-\todo{Fixed routes, \texttt{randomTrips}, \texttt{duarouter}, dynamic user assignment or rerouting via TraCI?}
+\subsection{Calibration and validation}
+We calibrated car-following and speed parameters with 24 Latin hypercube samples. The target was the travel time on six relations against TomTom typical times for Tuesday 07:30, together with the counts. Table~\ref{tab:cal} shows the result. The mean travel time error over ten seeds is 7.5~\% with a bias of −2.0~\% (Figure~\ref{fig:cal}). In the calibration runs the error for 08:30, which was not used in the search, fell from 17.6~\% with the initial parameters to 10.2~\%. All 39 hourly counts have GEH below 5 in every seed, but they were used to estimate the demand and are therefore no independent proof. The ten base runs have no teleport, no collision and no unserved vehicle. Two to eight emergency braking events per run remain, about one in 3500 vehicles.
+
+\begin{table}[t]\centering\caption{Driving behaviour, initial and calibrated values. Initial car-following values are the SUMO defaults; truck length and impatience are our own.}\label{tab:cal}
+\footnotesize\begin{tabular}{@{}lccccccc@{}}\toprule
+& Length & Time gap & Imper- & Speed factor & Min. gap & Accel. & Impa- \\
+& [m] & τ [s] & fection σ & mean (dev.) & [m] & [m/s$^2$] & tience \\\midrule
+Car, initial & 5.0 & 1.00 & 0.50 & 1.00 (0.10) & 2.50 & 2.60 & 0.30 \\
+Car, calibrated & 5.0 & 0.81 & 0.35 & 0.92 (0.13) & 2.51 & 2.21 & 0.24 \\
+Truck, initial & 12.0 & 1.00 & 0.50 & 1.00 (0.05) & 2.50 & 1.30 & 0.30 \\
+Truck, calibrated & 12.0 & 1.62 & 0.35 & 0.90 (0.08) & 2.81 & 1.10 & 0.24 \\\bottomrule\end{tabular}\end{table}
+
+\begin{figure}[t]\centering\includegraphics[width=\linewidth]{fig_calibration.pdf}\caption{Fit of the base model: (a) counts and (b) median travel times. MUE Mühlemattstrasse, BUC Buchserstrasse, HBS Hintere Bahnhofstrasse, BAH Bahnhofstrasse, A1R motorway link.}\label{fig:cal}\end{figure}
 
 \subsection{Scenarios}
-\label{sec:scenarios}
+Scenario~1 is the current state. We tested eleven solutions (Table~\ref{tab:screen}) and present three of them in detail.
 
-At least two scenarios besides the base scenario are required, and at least one of them must use TraCI (\cref{tab:scenarios}).
+\textbf{Max-pressure (2, TraCI).} Every 2~s each of the nine controllers compares its stages. The pressure of a stage is the queue on its approaches minus the queue downstream [7], plus a small term for waiting time [8]. The controller switches if another stage has a clearly higher pressure, and it respects minimum greens and a maximum red of 90~s. The method needs only local queue data and no forecast.
 
-\begin{table}[htb]
-  \centering
-  \caption{Overview of the scenarios.}
-  \label{tab:scenarios}
-  \small
-  \begin{tabularx}{\textwidth}{llXl}
-    \toprule
-    Scenario & Folder & Description & TraCI \\
-    \midrule
-    1 (base) & \texttt{scenario\_1\_model} & Situation without any changes according to the defined problem. & no \\
-    2 & \texttt{scenario\_2\_model} & \todo{measure, e.g.\ adapted signal timing} & \todo{yes/no} \\
-    3 & \texttt{scenario\_3\_model} & \todo{measure, e.g.\ transit signal priority, ramp metering, VSL, GLOSA, route guidance} & \todo{yes/no} \\
-    \bottomrule
-  \end{tabularx}
-\end{table}
+\textbf{Gais bypass (4, infrastructure).} A new right-turn lane of about 75~m leads from Industriestrasse past the roundabout Gais. It joins the ramp to the Kreuzplatz as a second lane. The vehicles on it no longer wait for a gap in the circulating flow.
 
-\subsubsection{Scenario 1: Base scenario}
-\todo{Describe the current situation.}
+\textbf{Max-pressure and bypass (12, TraCI).} This combines both measures.
 
-\subsubsection{Scenario 2: \todo{name}}
-\todo{Describe the measure, the parameters and (if applicable) the TraCI control logic.}
-
-\subsubsection{Scenario 3: \todo{name}}
-\todo{Describe the measure, the parameters and (if applicable) the TraCI control logic.}
-
-\subsection{Outputs}
-\label{sec:outputs}
-
-\paragraph{Output file types.}
-\todo{E.g.\ \texttt{tripinfo}, \texttt{edgeData}/\texttt{laneData}, induction loops (E1), \texttt{fcd-output}, \texttt{summary}, queue output.}
-
-\paragraph{Performance indicators and distributions.}
-\todo{E.g.\ mean delay, travel time, queue length, throughput, emissions. Explain the warm-up exclusion and the averaging over seeds.}
+The other variants are roundabout metering [9], a Webster fixed-time plan with a green wave, retimed actuated signals, self-organising signals [10], gating of the motorway link inflow [11], a 30~km/h limit in the centre, route guidance for 30~\% of the drivers, and max-pressure with metering.

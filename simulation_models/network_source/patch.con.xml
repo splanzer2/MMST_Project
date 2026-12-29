@@ -1,0 +1,15 @@
+<connections>
+    <!-- Kreuzplatz, Bahnhofstrasse: right lane to Buchserstrasse, middle to Rohrerstrasse, left to Laurenzenvorstadt -->
+    <connection from="30240192" to="-48922761" fromLane="0" toLane="0"/>
+    <connection from="30240192" to="90774661" fromLane="1" toLane="0"/>
+    <connection from="30240192" to="30240290" fromLane="2" toLane="1"/>
+    <connection from="89178171" to="-48922761" fromLane="0" toLane="0"/>
+    <delete from="181255294" to="1382581757" fromLane="0" toLane="1"/>
+    <delete from="181255294" to="1382581757" fromLane="1" toLane="2"/>
+    <connection from="181255294" to="1382581757" fromLane="0" toLane="0"/>
+    <connection from="181255294" to="1382581757" fromLane="1" toLane="1"/>
+    <connection from="181255294" to="181255334" fromLane="0" toLane="0"/>
+    <delete from="89178171" to="90774661"/>
+    <delete from="33116838" to="1382590069"/>
+    <delete from="30240192" to="90774661" fromLane="0" toLane="0"/>
+</connections>

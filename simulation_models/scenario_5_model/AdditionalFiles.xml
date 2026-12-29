@@ -1,0 +1,104 @@
+<additional>
+    <tlLogic id="KP" type="static" programID="webster" offset="32">
+        <phase duration="32" state="GGrrrGGrr"/>
+        <phase duration="3" state="yyrrryyrr"/>
+        <phase duration="2" state="rrrrrrrrr"/>
+        <phase duration="23" state="rrGGGrrrG"/>
+        <phase duration="3" state="rrGyyrrry"/>
+        <phase duration="2" state="rrGrrrrrr"/>
+        <phase duration="10" state="rrGrrGrGr"/>
+        <phase duration="3" state="rryrrGryr"/>
+        <phase duration="2" state="rrrrrGrrr"/>
+    </tlLogic>
+    <tlLogic id="FE" type="static" programID="webster" offset="53">
+        <phase duration="47" state="GGGrr"/>
+        <phase duration="3" state="GGyrr"/>
+        <phase duration="2" state="GGrrr"/>
+        <phase duration="23" state="GGrGG"/>
+        <phase duration="3" state="GGryy"/>
+        <phase duration="2" state="GGrrr"/>
+    </tlLogic>
+    <tlLogic id="TR" type="static" programID="webster" offset="57">
+        <phase duration="30" state="GGGrrrrrr"/>
+        <phase duration="3" state="yyyrrrrrr"/>
+        <phase duration="2" state="rrrrrrrrr"/>
+        <phase duration="20" state="rrrrrrGGG"/>
+        <phase duration="3" state="rrrrrryyy"/>
+        <phase duration="2" state="rrrrrrrrr"/>
+        <phase duration="15" state="rrrGGGrrr"/>
+        <phase duration="3" state="rrryyyrrr"/>
+        <phase duration="2" state="rrrrrrrrr"/>
+    </tlLogic>
+    <tlLogic id="1773338881" type="static" programID="webster" offset="0">
+        <phase duration="44" state="Grr"/>
+        <phase duration="3" state="yrr"/>
+        <phase duration="2" state="rrr"/>
+        <phase duration="26" state="rGG"/>
+        <phase duration="3" state="ryy"/>
+        <phase duration="2" state="rrr"/>
+    </tlLogic>
+    <tlLogic id="484265466" type="static" programID="webster" offset="0">
+        <phase duration="37" state="rGG"/>
+        <phase duration="3" state="ryy"/>
+        <phase duration="2" state="rrr"/>
+        <phase duration="33" state="Grr"/>
+        <phase duration="3" state="yrr"/>
+        <phase duration="2" state="rrr"/>
+    </tlLogic>
+    <tlLogic id="AA" type="static" programID="webster" offset="0">
+        <phase duration="60" state="GrrG"/>
+        <phase duration="3" state="yrry"/>
+        <phase duration="2" state="rrrr"/>
+        <phase duration="10" state="rGGr"/>
+        <phase duration="3" state="ryyr"/>
+        <phase duration="2" state="rrrr"/>
+    </tlLogic>
+    <tlLogic id="1788501083" type="static" programID="webster" offset="0">
+        <phase duration="58" state="rrGGgg"/>
+        <phase duration="3" state="rryyyy"/>
+        <phase duration="2" state="rrrrrr"/>
+        <phase duration="12" state="GGrrrr"/>
+        <phase duration="3" state="yyrrrr"/>
+        <phase duration="2" state="rrrrrr"/>
+    </tlLogic>
+    <tlLogic id="29863687" type="static" programID="webster" offset="40">
+        <phase duration="49" state="rrGG"/>
+        <phase duration="3" state="rryy"/>
+        <phase duration="2" state="rrrr"/>
+        <phase duration="21" state="GGrr"/>
+        <phase duration="3" state="yyrr"/>
+        <phase duration="2" state="rrrr"/>
+    </tlLogic>
+    <tlLogic id="IR" type="static" programID="webster" offset="0">
+        <phase duration="9" state="rrrGGGGGGrrrrGGG"/>
+        <phase duration="3" state="rrryyyyyyrrrrGGG"/>
+        <phase duration="2" state="rrrrrrrrrrrrrGGG"/>
+        <phase duration="22" state="GGGrrrrrrrrrrGGG"/>
+        <phase duration="3" state="yyyrrrrrrrrrrGyy"/>
+        <phase duration="2" state="rrrrrrrrrrrrrGrr"/>
+        <phase duration="20" state="rrrGGGGGGGGrrGrr"/>
+        <phase duration="3" state="rrrGGGGGGyyrryrr"/>
+        <phase duration="2" state="rrrGGGGGGrrrrrrr"/>
+        <phase duration="9" state="rrrGGGGGGrrGGrrr"/>
+        <phase duration="3" state="rrrGGGGGGrryyrrr"/>
+        <phase duration="2" state="rrrGGGGGGrrrrrrr"/>
+    </tlLogic>
+    <!-- induction loops at the cantonal count stations -->
+    <inductionLoop id="st_1392_R1_0" lane="186152553_0" pos="7.7" period="900" file="detectors.xml"/>
+    <inductionLoop id="st_1392_R1_1" lane="186152553_1" pos="7.7" period="900" file="detectors.xml"/>
+    <inductionLoop id="st_1392_R2_0" lane="27527860_0" pos="40.0" period="900" file="detectors.xml"/>
+    <inductionLoop id="st_1392_R2_1" lane="27527860_1" pos="40.0" period="900" file="detectors.xml"/>
+    <inductionLoop id="st_3050_R1_0" lane="37721792_0" pos="26.4" period="900" file="detectors.xml"/>
+    <inductionLoop id="st_3011_R1_0" lane="342552525_0" pos="40.0" period="900" file="detectors.xml"/>
+    <inductionLoop id="st_3011_R2_0" lane="-342552525_0" pos="40.0" period="900" file="detectors.xml"/>
+    <inductionLoop id="st_1624_R1_0" lane="-1167955365_0" pos="9.4" period="900" file="detectors.xml"/>
+    <inductionLoop id="st_1624_R1_1" lane="-1167955365_1" pos="9.4" period="900" file="detectors.xml"/>
+    <inductionLoop id="st_1624_R2_0" lane="1167955365_0" pos="9.7" period="900" file="detectors.xml"/>
+    <inductionLoop id="st_1047_R1_0" lane="337468647_0" pos="40.0" period="900" file="detectors.xml"/>
+    <inductionLoop id="st_1047_R2_0" lane="-337468647_0" pos="40.0" period="900" file="detectors.xml"/>
+    <inductionLoop id="st_1004_R1_0" lane="4725807#1_0" pos="40.0" period="900" file="detectors.xml"/>
+    <inductionLoop id="st_1004_R2_0" lane="-4725807#1_0" pos="40.0" period="900" file="detectors.xml"/>
+    <inductionLoop id="st_1389_R1_0" lane="784031102_0" pos="40.0" period="900" file="detectors.xml"/>
+    <inductionLoop id="st_1389_R2_0" lane="-784031102_0" pos="40.0" period="900" file="detectors.xml"/>
+
+</additional>

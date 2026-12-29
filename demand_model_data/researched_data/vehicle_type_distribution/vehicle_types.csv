@@ -1,0 +1,36 @@
+entrance,share_cars_pw,share_trucks_lw,source,simulated_cars_0545_0900,simulated_trucks_0545_0900
+A1R,0.958,0.042,station 1392 direction 1,3868,166
+MUE,0.949,0.051,station 1047 direction 2,2140,113
+HBS,0.964,0.036,station 1389 direction 2,1580,56
+BUC,0.957,0.043,"station 1624, no measured share, mean 4.3 % of the stations",1036,44
+BAH,0.960,0.040,assumption 4 % for uncounted gates,998,43
+LAU,0.960,0.040,assumption 4 % for uncounted gates,484,21
+TEN,0.960,0.040,assumption 4 % for uncounted gates,1348,54
+ROH,0.960,0.040,assumption 4 % for uncounted gates,626,25
+NEU,0.960,0.040,assumption 4 % for uncounted gates,403,17
+IND,0.960,0.040,assumption 4 % for uncounted gates,364,14
+S00,0.980,0.020,assumption 2 % for neighbourhood accesses,159,4
+S01,0.980,0.020,assumption 2 % for neighbourhood accesses,168,4
+S03,0.980,0.020,assumption 2 % for neighbourhood accesses,43,1
+S04,0.980,0.020,assumption 2 % for neighbourhood accesses,41,1
+S05,0.980,0.020,assumption 2 % for neighbourhood accesses,78,2
+S06,0.980,0.020,assumption 2 % for neighbourhood accesses,182,4
+S07,0.980,0.020,assumption 2 % for neighbourhood accesses,88,2
+S08,0.980,0.020,assumption 2 % for neighbourhood accesses,355,8
+S09,0.980,0.020,assumption 2 % for neighbourhood accesses,72,1
+S10,0.980,0.020,assumption 2 % for neighbourhood accesses,97,2
+S11,0.980,0.020,assumption 2 % for neighbourhood accesses,46,1
+S12,0.980,0.020,assumption 2 % for neighbourhood accesses,0,0
+S14,0.980,0.020,assumption 2 % for neighbourhood accesses,209,4
+S15,0.980,0.020,assumption 2 % for neighbourhood accesses,106,3
+S16,0.980,0.020,assumption 2 % for neighbourhood accesses,70,2
+S17,0.980,0.020,assumption 2 % for neighbourhood accesses,90,2
+S18,0.980,0.020,assumption 2 % for neighbourhood accesses,89,2
+S19,0.980,0.020,assumption 2 % for neighbourhood accesses,231,5
+S21,0.980,0.020,assumption 2 % for neighbourhood accesses,30,0
+S22,0.980,0.020,assumption 2 % for neighbourhood accesses,117,3
+S23,0.980,0.020,assumption 2 % for neighbourhood accesses,99,2
+S24,0.980,0.020,assumption 2 % for neighbourhood accesses,112,3
+S25,0.980,0.020,assumption 2 % for neighbourhood accesses,120,3
+S26,0.980,0.020,assumption 2 % for neighbourhood accesses,60,1
+S27,0.980,0.020,assumption 2 % for neighbourhood accesses,122,2

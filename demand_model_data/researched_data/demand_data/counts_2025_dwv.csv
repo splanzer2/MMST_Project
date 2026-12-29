@@ -1,0 +1,14 @@
+station,street,direction,towards,h05,h06,h07,h08,h09,hgv_share,hgv_share_source,lv95_e,lv95_n,source_pdf
+1392,Aaretalstrasse A1R (Rohr-Buchs),R1,Aarau,365,1136,1554,1199,910,0.042,count report,2647983,1249877,cluster1798108933_51965968_richtung_1.pdf
+1392,Aaretalstrasse A1R (Rohr-Buchs),R2,Buchs,627,1133,1132,915,888,0.056,count report,2647983,1249877,cluster1798108933_51965968_richtung_1.pdf
+3050,Poststrasse,R1,Bahnhofstrasse,98,248,377,330,270,0.043,imputed: mean of the other stations,2646184,1249207,id_10655769164_spur_1.pdf
+3011,Nordring,R1,Industriestrasse,76,377,461,361,250,0.030,count report,2647671,1249503,id_12800567630_spur_1.pdf
+3011,Nordring,R2,Neubuchsstrasse,59,137,226,192,193,0.133,count report,2647671,1249503,id_12800567630_spur_1.pdf
+1624,Buchserstrasse,R1,Knoten Gais,105,310,452,467,434,0.043,imputed: mean of the other stations,2646754,1249160,id_12810567427_spur_1.pdf
+1624,Buchserstrasse,R2,Suhr,88,302,385,386,390,0.043,imputed: mean of the other stations,2646754,1249160,id_12810567427_spur_1.pdf
+1047,Muehlemattstrasse,R1,Olten / Frick,154,511,767,656,627,0.056,count report,2646004,1249573,id_1756734994_spur_2.pdf
+1047,Muehlemattstrasse,R2,Telli / Anschluss T5,193,617,897,633,524,0.051,count report,2646004,1249573,id_1756734994_spur_2.pdf
+1004,Bahnhofstrasse / Tellistrasse (Telliring),R1,Kreuzplatz / Rohr,120,400,551,416,364,0.053,count report,2646449,1249665,id_1788501067_spur_2.pdf
+1004,Bahnhofstrasse / Tellistrasse (Telliring),R2,Aargauerplatz / Schoenenwerd,88,240,409,374,354,0.054,count report,2646449,1249665,id_1788501067_spur_2.pdf
+1389,Hintere Bahnhofstrasse,R1,Kreisel Rosengarten,114,284,411,406,381,0.027,count report,2646082,1248998,id_2215465347_spur_1.pdf
+1389,Hintere Bahnhofstrasse,R2,Gais,130,490,556,517,458,0.036,count report,2646082,1248998,id_2215465347_spur_1.pdf

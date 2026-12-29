@@ -1,0 +1,26 @@
+# simulation (pinned, results depend on the version; 1.29.0.1 exists only for Linux)
+eclipse-sumo==1.29.0.1; sys_platform == "linux"
+eclipse-sumo==1.29.0; sys_platform != "linux"
+sumo-data==1.29.0.1; sys_platform == "linux"
+sumo-data==1.29.0; sys_platform != "linux"
+libsumo==1.29.0.1; sys_platform == "linux"
+libsumo==1.29.0; sys_platform != "linux"
+sumolib==1.29.0
+traci==1.29.0
+# analysis (tested with Python 3.13)
+numpy==2.5.3
+scipy==1.18.1
+pandas==3.0.5
+matplotlib==3.11.2
+lxml==6.1.3
+pyproj==3.8.0
+shapely==2.2.0
+rtree==1.4.1
+Pillow>=12
+scikit-learn==1.9.1
+requests==2.34.2
+# notebook and videos
+nbformat==5.11.1
+nbconvert==7.18.0
+ipykernel==7.4.0
+opencv-python-headless==5.0.0.93

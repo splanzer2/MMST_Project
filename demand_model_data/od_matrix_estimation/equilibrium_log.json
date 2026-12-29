@@ -1,0 +1,37 @@
+[
+ {
+  "iteration": 0,
+  "route_change": 0.0896,
+  "delay": 75.7,
+  "geh_mean": 0.82,
+  "teleports": 2
+ },
+ {
+  "iteration": 1,
+  "route_change": 0.0221,
+  "delay": 51.5,
+  "geh_mean": 0.72,
+  "teleports": 0
+ },
+ {
+  "iteration": 2,
+  "route_change": 0.013,
+  "delay": 51.8,
+  "geh_mean": 0.9,
+  "teleports": 0
+ },
+ {
+  "iteration": 3,
+  "route_change": 0.0092,
+  "delay": 51.3,
+  "geh_mean": 0.77,
+  "teleports": 0
+ },
+ {
+  "iteration": 4,
+  "route_change": 0.0066,
+  "delay": 51.6,
+  "geh_mean": 0.77,
+  "teleports": 0
+ }
+]

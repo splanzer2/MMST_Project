@@ -1,0 +1,4 @@
+<nodes>
+    <node id="IN" type="traffic_light" tl="IR"/>
+    <node id="IS" type="traffic_light" tl="IR"/>
+</nodes>

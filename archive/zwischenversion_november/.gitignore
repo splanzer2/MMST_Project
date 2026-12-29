@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.ipynb_checkpoints/
+# LaTeX build files
+report/*.aux
+report/*.log
+report/*.out
+report/*.bbl
+report/*.blg
+report/*.fls
+report/*.fdb_latexmk
+report/*.synctex.gz
+report/*.pdf
+!report/Project_Report.pdf
+# Large SUMO outputs (keep only short samples, see simulation_output/README.md)
+simulation_output/**/*.xml
+simulation_output/**/*.csv
+simulation_output/**/*.log
+!simulation_output/**/*_sample.*
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+# Archive of old project material (not part of the submission)
+archive/

@@ -1,0 +1,98 @@
+\section{Model \& Scenarios}
+\label{sec:model}
+
+\subsection{General simulation setup}
+\label{sec:setup}
+
+All simulations are carried out with the microscopic traffic simulator SUMO \citep{Lopez2018}, version \todo{version}, using the Krauss car-following model \citep{Krauss1998} unless stated otherwise.
+
+\paragraph{Discrete simulation time step.}
+\todo{Step length, e.g.\ \texttt{--step-length 1.0}\,s, and why.}
+
+\paragraph{Simulation period.}
+\todo{Morning peak, evening peak or whole day. The period must be at least three hours, including a warm-up phase.}
+
+\paragraph{Stochasticity and random seeds.}
+\todo{Where does randomness enter (vehicle insertion, driver imperfection \texttt{sigma}, speed factor distribution, route choice)? Which seeds were used and how many replications per scenario?}
+
+\subsection{Network}
+\label{sec:network}
+
+\begin{figure}[htb]
+  \centering
+  \figplaceholder{0.9\textwidth}{Network map (screenshot from \texttt{sumo-gui}, at least five intersections)}
+  \caption{Illustration of the simulated network. \todo{caption}}
+  \label{fig:network}
+\end{figure}
+
+\todo{Source of the network (self-designed, OpenStreetMap import with \texttt{netconvert}, other) and manual corrections (lanes, speed limits, signal plans, connections).}
+
+\subsection{Demand model}
+\label{sec:demand}
+
+\paragraph{Data and assumptions.}
+\todo{Describe the data used for demand (counts, OD matrix, surveys) and the assumptions made. Links to sources are listed in \path{demand_model_data/}.}
+
+\paragraph{Vehicle types.}
+\Cref{tab:vtypes} lists the vehicle types with their behavioural parameters.
+
+\begin{table}[htb]
+  \centering
+  \caption{Vehicle types and behavioural parameters. \todo{adapt values}}
+  \label{tab:vtypes}
+  \small\setlength{\tabcolsep}{4pt}
+  \begin{tabular}{lrrrrrrr}
+    \toprule
+    Type & Share [\%] & Length [m] & Acc. [m/s$^2$] & Dec. [m/s$^2$] & $\tau$ [s] & $\sigma$ [-] & minGap [m] \\
+    \midrule
+    passenger & \todo{} & 4.5 & 2.9 & 4.5 & 1.0 & 0.5 & 2.5 \\
+    truck     & \todo{} & 12.0 & 1.3 & 4.0 & 1.2 & 0.5 & 2.5 \\
+    bus       & \todo{} & 12.0 & 1.2 & 4.0 & 1.2 & 0.5 & 2.5 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\paragraph{Demand profile.}
+\todo{Flow definitions or OD matrix over time (hourly profile, figure or table).}
+
+\paragraph{Routing strategy.}
+\todo{Fixed routes, \texttt{randomTrips}, \texttt{duarouter}, dynamic user assignment or rerouting via TraCI?}
+
+\subsection{Scenarios}
+\label{sec:scenarios}
+
+At least two scenarios besides the base scenario are required, and at least one of them must use TraCI (\cref{tab:scenarios}).
+
+\begin{table}[htb]
+  \centering
+  \caption{Overview of the scenarios.}
+  \label{tab:scenarios}
+  \small
+  \begin{tabularx}{\textwidth}{llXl}
+    \toprule
+    Scenario & Folder & Description & TraCI \\
+    \midrule
+    1 (base) & \texttt{scenario\_1\_model} & Situation without any changes according to the defined problem. & no \\
+    2 & \texttt{scenario\_2\_model} & \todo{measure, e.g.\ adapted signal timing} & \todo{yes/no} \\
+    3 & \texttt{scenario\_3\_model} & \todo{measure, e.g.\ transit signal priority, ramp metering, VSL, GLOSA, route guidance} & \todo{yes/no} \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsubsection{Scenario 1: Base scenario}
+\todo{Describe the current situation.}
+
+\subsubsection{Scenario 2: \todo{name}}
+\todo{Describe the measure, the parameters and (if applicable) the TraCI control logic.}
+
+\subsubsection{Scenario 3: \todo{name}}
+\todo{Describe the measure, the parameters and (if applicable) the TraCI control logic.}
+
+\subsection{Outputs}
+\label{sec:outputs}
+
+\paragraph{Output file types.}
+\todo{E.g.\ \texttt{tripinfo}, \texttt{edgeData}/\texttt{laneData}, induction loops (E1), \texttt{fcd-output}, \texttt{summary}, queue output.}
+
+\paragraph{Performance indicators and distributions.}
+\todo{E.g.\ mean delay, travel time, queue length, throughput, emissions. Explain the warm-up exclusion and the averaging over seeds.}

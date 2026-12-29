@@ -1,0 +1,14 @@
+<nodes>
+    <!-- Kreuzplatz -->
+    <join id="KP" nodes="30173215 304124363 304124369 1034470857 1034470862 10287833583 12810567414 1773338745" type="traffic_light"/>
+    <!-- Tellirain / Poststrasse -->
+    <join id="TR" nodes="30173181 1773352379" type="traffic_light"/>
+    <!-- Laurenzenvorstadt / Feerstrasse -->
+    <join id="FE" nodes="1773338818 30173247" type="traffic_light"/>
+    <!-- Anschluss Rohr north -->
+    <join id="IN" nodes="12800509129 29863691 29864146 12800509133" type="traffic_light"/>
+    <!-- Anschluss Rohr south -->
+    <join id="IS" nodes="12800509127 1916917755 29864147 12800509128" type="traffic_light"/>
+    <!-- Aaretalstrasse / Rohrerstrasse -->
+    <join id="AA" nodes="1789977301 29973030" type="traffic_light"/>
+</nodes>

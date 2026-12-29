@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
+    <input>
+        <net-file value="Network.net.xml"/>
+        <route-files value="Demand.xml"/>
+        <!-- <additional-files value="AdditionalFiles.xml"/> -->
+    </input>
+    <time>
+        <begin value="0"/>
+        <!-- t=0 entspricht 06:00 Uhr, Auswertung Spitzenstunde 07-08 = t 3600 bis 7200; Demand per make_demand_3h.py (PEAK_SCALE 0.60) -->
+        <end value="10800"/>
+        <step-length value="1"/>
+    </time>
+    <processing>
+        <seed value="1"/>
+    </processing>
+    <output>
+        <tripinfo-output value="../../simulation_output/scenario_3/tripinfo.xml"/>
+        <summary-output value="../../simulation_output/scenario_3/summary.xml"/>
+    </output>
+    <report>
+        <no-step-log value="true"/>
+    </report>
+</configuration>

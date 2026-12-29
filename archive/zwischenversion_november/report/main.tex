@@ -1,0 +1,88 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% Project report template
+%% Microscopic Modelling and Simulation of Traffic Operations HS2026
+%% (based on the IVT LaTeX template, Joseph Molloy, IVT ETH Zurich)
+%%
+%% Requirements from "Simulation_HS26_Project_Deliverables":
+%%   - PDF, 5 to 10 pages (text, tables, figures)
+%%   - DIN A4, margins top 2.5 cm, bottom 2 cm, left/right 2.5 cm
+%%   - Arial 12 pt (headings max. 15 pt)
+%%   - Structure: Introduction / Model & Scenarios / Results /
+%%                Conclusions / Appendix (self-reflection)
+%%
+%% Files: sections/*.tex (one file per chapter), App.tex (appendix),
+%%        bib/references.bib, figures/ (put images here)
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\documentclass[numbered]{ivt-style/standard}
+
+\RequirePackage{amsmath}   % must be loaded before cleveref
+\RequirePackage{booktabs}
+\RequirePackage[capitalize]{cleveref}
+
+\providecommand{\ivthline}{}
+\hypersetup{hidelinks}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% Page layout and fonts (project guidelines)
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\geometry{a4paper, top=2.5cm, bottom=2cm, left=2.5cm, right=2.5cm,
+          includeheadfoot=false, headheight=18pt, headsep=0.6cm, footskip=1cm}
+\setstretch{1.15}   % line spacing; reduce to 1.0 if the 10 page limit is tight
+\setkomafont{section}{\sffamily\bfseries\fontsize{15}{18}\selectfont}
+\setkomafont{subsection}{\sffamily\bfseries\fontsize{13}{16}\selectfont}
+\setkomafont{subsubsection}{\sffamily\bfseries\fontsize{12}{14}\selectfont}
+\setkomafont{captionlabel}{\bfseries}
+
+%% Helpers for the working phase (set \drafttrue to false before submission)
+\newif\ifdraft \drafttrue
+\newcommand{\todo}[1]{\ifdraft{\color{red}[TODO: #1]}\fi}
+\newcommand{\figplaceholder}[2]{% width, text
+  \fbox{\parbox[c][5cm][c]{#1}{\centering\color{gray}#2}}}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% Title page: EDIT HERE
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newcommand{\coursename}{Microscopic Modelling and Simulation of Traffic Operations}
+\newcommand{\projecttitle}{Title of your case study}   % TODO
+
+\title{\coursename}
+\subtitle{Project Report: \projecttitle}
+\papertype{Project Report HS2026}
+
+\headingstitle{Simulation HS2026: Project Report}
+\AuthorHeaders{Planzer, Hunziker} %% trb only
+
+\author{
+  Severin Planzer \\
+  \texttt{splanzer@student.ethz.ch}
+  \and
+  Carlos Hunziker \\
+  \texttt{chunziker@student.ethz.ch} % TODO: check address
+}
+
+\reportdate{December 2026}   % TODO: submission date
+\reportdategerman{Dezember 2026}
+\reportnumber{}
+\titlefigure{figures/title.jpeg}   % replace with a screenshot of your network
+
+\begin{document}
+
+\maketitle   % title page; remove if the title page should not count / not exist
+\clearpage
+
+%\tableofcontents   % optional, costs space
+%\listoffigures
+%\listoftables
+
+\nolinenumbers
+\input{sections/01_introduction}
+\input{sections/02_model_scenarios}
+\input{sections/03_results}
+\input{sections/04_conclusions}
+
+\bibliography{bib/references}
+
+\clearpage
+\input{App}
+
+\end{document}

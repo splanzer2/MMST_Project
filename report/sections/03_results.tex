@@ -1,22 +1,61 @@
 \section{Results}
-\label{sec:results}
+\subsection{Current state}
+The average trip loses 55.8 ± 1.5~s, and trips in the peak hour lose 64.7~s. The network thus works today, but close to its limit. The main weak point is not the Kreuzplatz itself. In our model, vehicles on Industriestrasse must give way at the roundabout Gais to the heavy flow from Buchserstrasse and find few gaps. With 10~\% more traffic their queue grows until it reaches the Nordring roundabout, about 700~m upstream (Figure~\ref{fig:st}a, c). The mean delay then rises to 92.6~s. The canton sees the Kreuzplatz as the limiting junction and expects that better control there could shorten the queue towards Gais [2]. This agrees with the gain of max-pressure, but because our signal plans are assumed, the split between the two junctions is uncertain.
 
-\subsection{Scenario 1: Base scenario}
-\todo{Discuss the results for the base scenario with respect to the research problem.}
+\subsection{Screening of all variants}
+\begin{table}[t]\centering\caption{Screening with three seeds. Mean delay per vehicle and change against the base with the same seeds. Bold: finalists. Asterisk: \emph{p} below 0.05 in a paired \emph{t}-test; with three seeds only large and steady differences reach this level.}\label{tab:screen}
+\footnotesize\setlength{\tabcolsep}{5pt}\begin{tabular}{@{}rlrrrrl@{}}\toprule
+& & \multicolumn{2}{c}{Today} & \multicolumn{2}{c}{Demand +10~\%} & \\
+No. & Scenario & [s] & change & [s] & change & Assessment \\\midrule
+1 & \textbf{Base} & 55.0 & & 84.6 & & \\
+2 & \textbf{Max-pressure} (TraCI) & 50.7 & −7.8~\%* & 78.7 & −7.0~\% & best control alone \\
+3 & Gais metering (TraCI) & 55.1 & +0.2~\% & 82.7 & −2.3~\% & moves the queue \\
+4 & \textbf{Gais bypass} & 52.7 & −4.2~\% & 63.1 & −25.4~\% & removes the bottleneck \\
+5 & Webster fixed time & 72.7 & +32.1~\% & 179.0 & +111.5~\%* & too rigid \\
+6 & Retimed actuated & 54.0 & −1.8~\% & 99.2 & +17.2~\% & little reserve \\
+7 & Self-organising (TraCI) & 59.2 & +7.6~\% & 120.2 & +42.0~\% & fails near capacity \\
+8 & Gating (TraCI) & 55.0 & ±0.0~\% & 86.0 & +1.6~\% & hardly active \\
+9 & 30~km/h in the centre & 94.7 & +72.2~\% & 609.8 & +620~\% & gridlock in some seeds \\
+10 & Route guidance & 57.8 & +5.1~\% & 69.0 & −18.5~\% & few alternatives \\
+11 & Max-pressure, metering (TraCI) & 51.3 & −6.8~\%* & 84.6 & ±0.0~\% & not better than 2 \\
+12 & \textbf{Max-pressure, bypass} (TraCI) & 48.5 & −11.9~\%* & 58.7 & −30.7~\% & best overall \\\bottomrule\end{tabular}\end{table}
 
-\subsection{Scenario 2}
-\todo{Discuss results and compare with the base scenario.}
+Table~\ref{tab:screen} shows that most control ideas do not help, because the critical queue forms at an unsignalised roundabout entry. Metering only moves the waiting time to the other entries, and gating acts too far from the problem. Route guidance tends to cost time today (\emph{p}~=~0.055), since the network offers few alternatives. It helps at higher demand, but it needs participation by the drivers and stays behind the bypass. We therefore rejected it.
 
-\subsection{Scenario 3}
-\todo{Discuss results and compare with the base scenario.}
+\subsection{Finalists}
+\begin{table}[t]\centering\caption{Finalists with ten seeds, mean ± 95~\% confidence interval. \emph{p} from paired \emph{t}-tests of the mean delay against the base. The 95th percentile refers to trips of the peak hour.}\label{tab:final}
+\footnotesize\setlength{\tabcolsep}{4.5pt}\begin{tabular}{@{}lrrrrrr@{}}\toprule
+Scenario & Mean delay [s] & Change & \emph{p} & 95th perc. [s] & Stops & CO$_2$ [t] \\\midrule
+\multicolumn{7}{@{}l}{\emph{Demand of today}} \\
+1 Base & 55.8 ± 1.5 & & & 150 ± 11 & 1.84 & 6.32 \\
+2 Max-pressure & 51.8 ± 1.4 & −7.2~\% & <0.001 & 146 ± 12 & 1.85 & 6.23 \\
+4 Gais bypass & 52.8 ± 0.6 & −5.4~\% & <0.001 & 128 ± 4 & 1.73 & 6.26 \\
+12 Max-pressure and bypass & 48.9 ± 0.8 & −12.3~\% & <0.001 & 126 ± 4 & 1.73 & 6.17 \\\midrule
+\multicolumn{7}{@{}l}{\emph{Demand +10~\%}} \\
+1 Base & 92.6 ± 11.8 & & & 402 ± 119 & 2.65 & 7.66 \\
+2 Max-pressure & 86.1 ± 9.9 & −7.0~\% & 0.002 & 364 ± 101 & 2.72 & 7.55 \\
+4 Gais bypass & 65.1 ± 3.7 & −29.6~\% & <0.001 & 212 ± 46 & 2.07 & 7.13 \\
+12 Max-pressure and bypass & 60.9 ± 3.0 & −34.2~\% & <0.001 & 188 ± 26 & 2.17 & 7.06 \\\bottomrule\end{tabular}\end{table}
 
-\begin{figure}[htb]
-  \centering
-  \figplaceholder{0.9\textwidth}{Result plot (e.g.\ mean delay per scenario with error bars over seeds)}
-  \caption{Comparison of the performance indicators. \todo{caption}}
-  \label{fig:results}
-\end{figure}
+\textbf{Max-pressure} saves about 7~\% at both demand levels (Table~\ref{tab:final}). It distributes green better at the signals, but it cannot shorten the queue on Industriestrasse.
+
+\textbf{The bypass} matters little on an average day but a lot under pressure. At +10~\% it cuts the mean delay by 30~\% and halves the 95th percentile. The queue on Industriestrasse then peaks at about five standing vehicles instead of 28 (15~min means) (Figure~\ref{fig:mfd}b).
+
+\textbf{The combination} is best in both cases. Total delay falls from 241 to 211 vehicle hours per morning today, and from 438 to 288 at +10~\%. Max-pressure still adds 4~s on top of the bypass (\emph{p}~=~0.001 at +10~\%), because the two measures act at different places. Emissions follow the delay, with 2~\% less CO$_2$ today and 8~\% less at +10~\%. Figure~\ref{fig:st} shows the effect: the growing queue in the base case becomes short queues that dissolve again.
+
+\begin{figure}[t]\centering\includegraphics[width=\linewidth]{fig_spacetime.pdf}\caption{Industriestrasse to Kreuzplatz, demand +10~\%, one seed. Top: speed in the peak hour. Bottom: trajectories. Base (a, c) and max-pressure with bypass (b, d).}\label{fig:st}\end{figure}
+
+Mean values hide who benefits. Figure~\ref{fig:tt} shows that travel times on the main axis hardly change, while trips from Neubuchsstrasse, which use Industriestrasse, become much more reliable. Their 95th percentile falls from 16.8~min to 7.1~min, although the median stays between 5 and 6~min.
+
+\begin{figure}[t]\centering\includegraphics[width=\linewidth]{fig_traveltime.pdf}\caption{Travel times in the peak hour, demand +10~\%, ten seeds. Marker: median, box: quartiles, line: 5th to 95th percentile. NEU Neubuchsstrasse.}\label{fig:tt}\end{figure}
+
+\subsection{Robustness}
+\textbf{Demand.} Figure~\ref{fig:sens} varies demand from −20 to +20~\%. No vehicle collides in any run at today's demand, but one rear-end collision occurs in three of the 40 finalist runs at +10~\%. Below today's level only the signals matter and the bypass is not needed. At +20~\% (three seeds) the base and max-pressure alone break down, and one of the three runs ends in gridlock. The mean delay is 595~s in the base and 729~s with max-pressure, against about 113~s with the bypass. With this spread and three runs the differences are not significant. The MFD (Figure~\ref{fig:mfd}a) shows the same limit: above about 600 vehicles in the network the production falls.
+
+\begin{figure}[t]\centering\includegraphics[width=\linewidth]{fig_sensitivity.pdf}\caption{Sensitivity to demand (3 to 10 seeds). Bars: 95~\% confidence intervals.}\label{fig:sens}\end{figure}
+\begin{figure}[t]\centering\includegraphics[width=\linewidth]{fig_mfd.pdf}\caption{(a) Macroscopic fundamental diagram, three seeds, 06:00 to 09:00. (b) Mean number of standing vehicles on Industriestrasse and Nordring, five seeds.}\label{fig:mfd}\end{figure}
+
+\textbf{Assumptions.} We estimated the matrix again with 50~\% less or more neighbourhood traffic and with NPVM factors of 1.0, 1.5 and 1.64 at the uncounted gates (two seeds). The combination is always better than the base, by 9 to 15~\% today and by 17 to 68~\% at +10~\%. The advantage of scenario~12 is therefore robust, while the absolute values are not: with the factor 1.64 the base breaks down already at +10~\%. The TomTom times do not tell which factor is right, since the error is 6.9 to 8.8~\% in all cases.
 
 \subsection{Recommendation}
-\label{sec:recommendation}
-\todo{Which scenario probably solves the problem best, and why?}
+We recommend \textbf{scenario~12, max-pressure control with the bypass at Gais}. If only one measure is possible, the choice depends on the goal. The bypass is the better protection against growing traffic. Max-pressure is the cheaper start, since it needs detectors and software but no construction, and it already helps today. We advise against fixed-time plans and against a 30~km/h limit without further measures at the junctions.
