@@ -4,23 +4,17 @@
 
 **A calibrated SUMO model of the morning peak, three signal controls, and what happens when they are pushed to their limits**
 
-[![Light trails of all simulated vehicles in one morning peak](docs/media/light_trails.gif)](https://splanzer2.github.io/MMST_Project/)
+![Light trails of all simulated vehicles in one morning peak](docs/media/light_trails.gif)
 
-### [Open the interactive map](https://splanzer2.github.io/MMST_Project/)
+<sub>Every line is one simulated vehicle between 07:00 and 08:00, coloured by the road it came from.</sub>
 
-Watch every vehicle of the morning peak and compare two signal controls side by side, right in the browser.
+[![Open the interactive map](https://img.shields.io/badge/Open_the_interactive_map-262b30?style=for-the-badge)](https://splanzer2.github.io/MMST_Project/)
 
-[![Interactive map](https://img.shields.io/badge/Interactive_map-262b30?style=for-the-badge)](https://splanzer2.github.io/MMST_Project/)
-[![Report](https://img.shields.io/badge/Report_(PDF)-2c5f7c?style=for-the-badge)](report/report.pdf)
-[![Films](https://img.shields.io/badge/Films-2c5f7c?style=for-the-badge)](docs/animations.md)
-[![How to run](https://img.shields.io/badge/How_to_run-2c5f7c?style=for-the-badge)](docs/how_to_run.md)
-[![Documentation](https://img.shields.io/badge/Documentation-2c5f7c?style=for-the-badge)](docs/README.md)
+[Report](report/report.pdf) &nbsp;|&nbsp; [Films](docs/animations.md) &nbsp;|&nbsp; [How to run](docs/how_to_run.md) &nbsp;|&nbsp; [Documentation](docs/README.md)
 
 </div>
 
-Every line in the picture is one simulated vehicle between 07:00 and 08:00, coloured by the road it came from. In the morning, traffic from the motorway link A1R, Buchs, Suhr and the western suburbs meets at two points: the signalised **Kreuzplatz** and the roundabout **Gais**, only 200 m apart. We ask how much a better control can achieve there, and where it stops helping.
-
-Student project for *Microscopic Modelling and Simulation of Traffic Operations* (101-0492-00L), ETH Zurich, autumn 2026: Severin Planzer, Carlos Hunziker.
+In the morning, traffic from the motorway link A1R, Buchs, Suhr and the western suburbs of Aarau meets at two points only 200 m apart: the signalised **Kreuzplatz** and the roundabout **Gais**. We ask how much a better control can achieve there, and where it stops helping.
 
 ## Results
 
@@ -45,7 +39,7 @@ Ten runs with common seeds, 95 % confidence interval, all trips from 06:00 to 09
 | **How max-pressure decides** | **The tipping point: today, +10 %, +20 %** |
 | ![Max-pressure explained](docs/media/max_pressure_explained.gif) | ![Tipping point](docs/media/tipping_point.gif) |
 
-All nine films in full quality with explanations: [docs/animations.md](docs/animations.md). On the [interactive map](https://splanzer2.github.io/MMST_Project/) you can compare the controls side by side yourself.
+All nine films with explanations and in full quality: [docs/animations.md](docs/animations.md).
 
 ## Scenarios
 
@@ -74,7 +68,7 @@ This builds the network, the demand and the scenarios from the raw data, runs ea
 python simulation_models/scenario_2_model/RunSimulation.py --seed 1 --gui
 ```
 
-Everything else is in [docs/how_to_run.md](docs/how_to_run.md).
+All commands and outputs: [docs/how_to_run.md](docs/how_to_run.md).
 
 ## How the model is built
 
@@ -137,3 +131,7 @@ Tests of these assumptions: [docs/sensitivity.md](docs/sensitivity.md) and [docs
 | Typical travel times | TomTom Routing API, 28 December 2026 |
 
 The course material, SUMO tutorials and analysis tools by Kevin Riehl are not copied here. They live in his repository [eth_microsimulation_traffic](https://github.com/DerKevinRiehl/eth_microsimulation_traffic). Literature: [docs/literature.md](docs/literature.md).
+
+---
+
+<sub>Severin Planzer and Carlos Hunziker. Student project for the course Microscopic Modelling and Simulation of Traffic Operations (101-0492-00L), ETH Zurich, autumn 2026.</sub>
