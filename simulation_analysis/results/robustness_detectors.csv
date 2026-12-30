@@ -1,0 +1,61 @@
+case,seed,delay,p95_peak,stops,teleports,waiting_end
+no fault,1,48.695,124.83,1.704,0.0,0.0
+no fault,2,49.421,128.272,1.773,0.0,0.0
+no fault,3,54.064,161.21,1.934,0.0,0.0
+no fault,4,53.243,154.192,1.91,0.0,0.0
+no fault,5,52.793,150.74,1.904,0.0,0.0
+10 % of vehicles missed,1,49.21,129.73,1.709,0.0,0.0
+10 % of vehicles missed,2,50.054,135.288,1.769,0.0,0.0
+10 % of vehicles missed,3,53.371,151.92,1.903,0.0,0.0
+10 % of vehicles missed,4,53.653,151.746,1.889,0.0,0.0
+10 % of vehicles missed,5,52.929,152.86,1.881,0.0,0.0
+30 % of vehicles missed,1,49.656,129.93,1.71,0.0,0.0
+30 % of vehicles missed,2,50.848,140.128,1.764,0.0,0.0
+30 % of vehicles missed,3,53.133,142.51,1.869,0.0,0.0
+30 % of vehicles missed,4,55.74,217.548,1.914,0.0,0.0
+30 % of vehicles missed,5,55.402,174.912,1.961,0.0,0.0
+10 % of zones silent,1,48.733,128.4,1.683,5.0,0.0
+10 % of zones silent,2,3703.753,8434.584,5.261,1494.0,7622.0
+10 % of zones silent,3,5406.572,8733.854,6.299,2229.0,10459.0
+10 % of zones silent,4,5063.483,8724.612,5.768,2067.0,10108.0
+10 % of zones silent,5,269.596,190.119,1.827,46.0,457.0
+25 % of zones silent,1,826.495,7278.37,3.185,248.0,1458.0
+25 % of zones silent,2,5569.379,8727.712,6.128,2490.0,10584.0
+25 % of zones silent,3,5381.156,8723.134,5.915,2153.0,10578.0
+25 % of zones silent,4,5064.572,8722.498,6.028,2156.0,10095.0
+25 % of zones silent,5,5155.631,8704.794,6.146,2202.0,10300.0
+"10 % silent, forced maximum red",1,48.998,126.71,1.696,0.0,0.0
+"10 % silent, forced maximum red",2,989.932,7551.25,3.507,59.0,1141.0
+"10 % silent, forced maximum red",3,3425.671,8266.316,7.225,1405.0,6689.0
+"10 % silent, forced maximum red",4,2256.485,7745.732,7.439,808.0,4717.0
+"10 % silent, forced maximum red",5,113.837,266.467,2.008,0.0,0.0
+"25 % silent, forced maximum red",1,384.842,3008.13,3.835,2.0,274.0
+"25 % silent, forced maximum red",2,619.266,2399.646,6.008,137.0,80.0
+"25 % silent, forced maximum red",3,2912.328,8068.37,7.772,1268.0,6198.0
+"25 % silent, forced maximum red",4,3194.449,8135.996,6.47,1348.0,6276.0
+"25 % silent, forced maximum red",5,3293.365,8200.807,6.23,1322.0,7111.0
+"10 % silent, fixed-time fallback",1,56.549,142.82,1.669,0.0,0.0
+"10 % silent, fixed-time fallback",2,60.108,186.486,1.826,0.0,0.0
+"10 % silent, fixed-time fallback",3,65.502,191.898,1.95,0.0,0.0
+"10 % silent, fixed-time fallback",4,63.706,183.638,1.925,0.0,0.0
+"10 % silent, fixed-time fallback",5,68.993,205.362,1.896,0.0,0.0
+"25 % silent, fixed-time fallback",1,62.541,182.13,1.765,0.0,0.0
+"25 % silent, fixed-time fallback",2,65.142,184.922,1.816,0.0,0.0
+"25 % silent, fixed-time fallback",3,72.755,220.47,2.013,2.0,0.0
+"25 % silent, fixed-time fallback",4,71.087,239.846,1.994,0.0,0.0
+"25 % silent, fixed-time fallback",5,84.55,264.545,2.07,0.0,0.0
+"10 % of zones, constant call",1,50.0,130.82,1.754,0.0,0.0
+"10 % of zones, constant call",2,52.16,147.036,1.843,0.0,0.0
+"10 % of zones, constant call",3,3658.494,8399.09,6.196,1616.0,8021.0
+"10 % of zones, constant call",4,60.657,268.348,1.897,0.0,0.0
+"10 % of zones, constant call",5,56.852,164.781,1.989,0.0,0.0
+"25 % of zones, constant call",1,52.513,140.11,1.812,0.0,0.0
+"25 % of zones, constant call",2,1166.206,7811.13,3.813,64.0,2007.0
+"25 % of zones, constant call",3,2880.427,8090.25,7.532,1295.0,6253.0
+"25 % of zones, constant call",4,69.719,232.5,1.896,0.0,0.0
+"25 % of zones, constant call",5,990.256,3378.392,5.258,593.0,1949.0
+"base, actuated signals",1,52.666,129.21,1.725,0.0,0.0
+"base, actuated signals",2,54.058,143.932,1.791,0.0,0.0
+"base, actuated signals",3,58.328,171.4,1.91,0.0,0.0
+"base, actuated signals",4,57.531,142.352,1.89,0.0,0.0
+"base, actuated signals",5,56.862,151.348,1.904,0.0,0.0

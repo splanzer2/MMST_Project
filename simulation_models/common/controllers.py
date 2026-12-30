@@ -7,10 +7,11 @@ SOTL           self-organising control after Gershenson (2005): the red approach
 RoundaboutMeter part-time metering of two entries of the Gais roundabout (Akcelik 2005) driven by the queue on Industriestrasse.
 AlineaMeter    ramp metering law ALINEA (Papageorgiou et al. 1991) at the same two entries: an integral regulator keeps the occupancy measured on
                Industriestrasse at a target value. Only induction loops are used, all defined in AdditionalFiles.xml.
+GaisPressure   the roundabout Gais as tenth max-pressure controller, two stages, coordinated with the ramp to the Kreuzplatz.
 Gating         perimeter control (Keyvan-Ekbatani et al. 2012): PI regulator on the number of vehicles in the protected centre sets the maximum
                green of the inflow from Aaretalstrasse at the Rohrerstrasse signal; upstream storage is protected by a queue override.
 """
-import os, sys
+import os, random, sys, zlib
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(HERE, "..", "network_source"))
 import signals, sumolib
 
@@ -24,8 +25,22 @@ class Approach:
             seen.add(l.getID()); self.lanes.append(l.getID()); nxt = [c for c in (l.getIncoming() if up else [k.getToLane() for k in l.getOutgoing()])]
             if len(nxt) == 1 or up: stack += [(x, d + l.getLength()) for x in nxt if not x.getEdge().isSpecial() and x.allows("passenger") and (x.getEdge().getToNode().getType() != "traffic_light" if up else True)]
         self.cap = max(1.0, sum(net.getLane(i).getLength() for i in self.lanes)/7.5)
-    def count(self, S): return sum(S.lane.getLastStepVehicleNumber(i) for i in self.lanes)
+    miss, dead, call = 0.0, False, 0      # detector faults, see Faults
+    def count(self, S):
+        if self.dead: return self.call
+        if self.miss: return sum(1 for i in self.lanes for v in S.lane.getLastStepVehicleIDs(i) if zlib.crc32((v + self.lanes[0]).encode())/2**32 >= self.miss)
+        return sum(S.lane.getLastStepVehicleNumber(i) for i in self.lanes)
+    def waiting(self, S): return 0.0 if self.dead else (1 - self.miss)*sum(S.lane.getWaitingTime(i) for i in self.lanes)
     def halting(self, S): return sum(S.lane.getLastStepHaltingNumber(i) for i in self.lanes)
+
+class Faults:
+    """faulty detection for the robustness test: each zone overlooks the share MISS of the vehicles (the same vehicle for its whole stay); the share DEAD of the zones fails for the whole run.
+    A failed approach zone reports no vehicle, or with RECALL a constant call of 4 vehicles (fail-safe setting); a failed exit zone always reports a free road"""
+    def __init__(self, miss=0.0, dead=0.0, recall=False): self.miss, self.dead, self.recall = miss, dead, recall
+    def apply(self, key, up, down):
+        rng = random.Random(f"{key}-{os.environ.get('MMST_SEED', 1)}")
+        for z, ups in ((up, True), (down, False)):
+            for k in sorted(z): z[k].miss = self.miss; z[k].dead = rng.random() < self.dead; z[k].call = 4 if self.recall and ups else 0
 
 class StageControl:
     """common part: stage states, yellow and all-red transitions"""
@@ -50,20 +65,25 @@ class StageControl:
         return t - self.t_change >= self.mn[self.cur]
 
 class MaxPressure(StageControl):
-    def __init__(self, S, net, key, step=2, max_red=90, switch=2.0, reach=120, wait=0.05, down=0.3):
-        super().__init__(S, net, key, reach); self.dt, self.max_red, self.switch, self.next, self.wait, self.dw = step, max_red, switch, 0, wait, down
+    def __init__(self, S, net, key, step=2, max_red=90, switch=2.0, reach=120, wait=0.05, down=0.3, faults=None, safe=False, fallback=False):
+        """safe: the maximum red also holds for stages without any detected vehicle; fallback: a controller with a failed approach zone runs its stages in turn with fixed greens"""
+        super().__init__(S, net, key, reach); faults and faults.apply(key, self.up, self.down); self.dt, self.max_red, self.switch, self.next, self.wait, self.dw, self.safe = step, max_red, switch, 0, wait, down, safe
+        self.fixed = [m for m, _, _ in signals.STAGES[key]] if fallback and any(a.dead for a in self.up.values()) else None
     def pressure(self, j):
         """sum over the green approach lanes: vehicles + WAIT * accumulated waiting time (delay-based term, Liu & Gayah 2022) - DOWN * vehicles downstream; blocked exits count negative"""
         p = 0.0; seen = {}
         for i, c in enumerate(self.states[j]):
             if c not in "Gg": continue
             a, b = self.links[i]; d = self.down[b].count(self.S); full = d/self.down[b].cap
-            q = self.up[a].count(self.S) + self.wait*sum(self.S.lane.getWaitingTime(x) for x in self.up[a].lanes)
+            q = self.up[a].count(self.S) + self.wait*self.up[a].waiting(self.S)
             v = -1.0 if full > .95 else q*min(1.0, (1 - full)/.4) - self.dw*d; seen[a] = max(seen.get(a, -99), v*(.7 if c == "g" else 1))
         return sum(seen.values())
     def step(self, t):
         if not self.advance(t) or t < self.next: return
-        self.next = t + self.dt; late = [j for j in range(self.n) if j != self.cur and t - self.last_green[j] > self.max_red and any(self.up[a].count(self.S) for a in self.lanes[j])]
+        if self.fixed:
+            if t - self.t_change >= self.fixed[self.cur]: self.request((self.cur + 1) % self.n, t)
+            return
+        self.next = t + self.dt; late = [j for j in range(self.n) if j != self.cur and t - self.last_green[j] > self.max_red and (self.safe or any(self.up[a].count(self.S) for a in self.lanes[j]))]
         if late: return self.request(min(late, key=lambda j: self.last_green[j]), t)
         p = [self.pressure(j) + (self.switch if j == self.cur else 0) for j in range(self.n)]; self.request(max(range(self.n), key=lambda j: p[j]), t)
 
@@ -126,6 +146,27 @@ class AlineaMeter:
             c, g = t - self.t0, self.green[e]; ch = "G" if g >= self.C or c < g else ("y" if c < g + self.YELLOW else "r")
             self.S.trafficlight.setRedYellowGreenState(tls, "".join(ch if m else "G" for m in self.links[e]))
 
+class GaisPressure:
+    """The roundabout Gais as tenth max-pressure controller. Two stages, signals at the pedestrian crossings of Hintere Bahnhofstrasse and Buchserstrasse:
+    FLOW (both green, Industriestrasse yields as today) and HOLD (both red, Industriestrasse enters freely). HOLD starts when its extra service is worth more:
+    gain * pressure(Industriestrasse) > pressure(HBS) + pressure(BUC). Pressure = vehicles within REACH + 0.05 * waiting time, as in MaxPressure.
+    Coordination with the Kreuzplatz: no HOLD while the ramp to the Kreuzplatz is full, because nobody could leave the roundabout."""
+    TLS = {"2215465379": "-294875374", "8440238672": "-1167955369#0"}; IND, RAMP = "1288179076_0", "783834332_0"; YELLOW = 3
+    def __init__(self, S, net, gain=1.0, reach=120, reach_ind=250, hold=(6, 20), flow=24, full=.8, wait=.05):
+        self.S, self.gain, self.hold, self.flow, self.full, self.w = S, gain, hold, flow, full, wait; self.m = {x: [bool(c) and c[0][0].rsplit("_", 1)[0] == e for c in S.trafficlight.getControlledLinks(x)] for x, e in self.TLS.items()}
+        ln = lambda e: [l.getID() for l in net.getEdge(e).getLanes()]; self.ring = [Approach(net, l, reach, True) for e in self.TLS.values() for l in ln(e)]; self.ind = net.getLane(self.IND).getLength() - reach_ind; self.ramp = Approach(net, self.RAMP, 80, False)
+        self.on, self.t0, self.log = False, -1e9, []
+    def p_ring(self): return sum(a.count(self.S) + self.w*a.waiting(self.S) for a in self.ring)
+    def p_ind(self): return sum(1 + self.w*self.S.vehicle.getWaitingTime(v) for v in self.S.lane.getLastStepVehicleIDs(self.IND) if self.S.vehicle.getLanePosition(v) > self.ind)
+    def step(self, t):
+        d = t - self.t0
+        if self.on and d >= self.YELLOW + self.hold[0] or not self.on and d >= self.flow:
+            free = self.ramp.count(self.S)/self.ramp.cap < self.full; want = free and self.gain*self.p_ind() > self.p_ring()
+            if self.on and (not want or d >= self.YELLOW + self.hold[1]): self.log.append((self.t0, t)); self.on, self.t0 = False, t
+            elif not self.on and want: self.on, self.t0 = True, t
+        ch = "G" if not self.on else ("y" if t - self.t0 < self.YELLOW else "r")
+        for x, m in self.m.items(): self.S.trafficlight.setRedYellowGreenState(x, "".join(ch if k else "G" for k in m))
+
 class Gating:
     def __init__(self, S, net, target=130, kp=.25, ki=.04, period=75, gmin=20, gmax=57, qmax=45):
         self.S, self.target, self.kp, self.ki, self.T, self.gmin, self.gmax, self.qmax = S, target, kp, ki, period, gmin, gmax, qmax; self.g = gmax; self.prev = None; self.next = 0
@@ -149,7 +190,7 @@ def main(scen_dir, make, argv=None):
     """shared command line of all RunSimulation.py files. make(S, net) returns the list of controllers"""
     import argparse; sys.path.insert(0, os.path.join(HERE, "..", "..", "tools")); import simlib
     ap = argparse.ArgumentParser(); ap.add_argument("--seed", type=int, default=1); ap.add_argument("--out"); ap.add_argument("--gui", action="store_true"); ap.add_argument("--libsumo", action="store_true", help="same API as TraCI, about 5 times faster")
-    ap.add_argument("--scale", type=float, default=1.0); ap.add_argument("--emissions", action="store_true"); ap.add_argument("--sumo-args", default="", help="further SUMO options as one string"); a = ap.parse_args(argv)
+    ap.add_argument("--scale", type=float, default=1.0); ap.add_argument("--emissions", action="store_true"); ap.add_argument("--sumo-args", default="", help="further SUMO options as one string"); a = ap.parse_args(argv); os.environ["MMST_SEED"] = str(a.seed)
     name = os.path.basename(scen_dir.rstrip("/")).replace("_model", ""); out = os.path.abspath(a.out or os.path.join(os.environ.get("MMST_RUNS", os.path.join(HERE, "..", "..", "runs")), "manual", name, f"seed{a.seed}")); os.makedirs(out, exist_ok=True)
     opts = simlib.outputs(out, a.seed, a.emissions) + (["--scale", str(a.scale)] if a.scale != 1 else []) + (["-g", os.path.join(HERE, "gui_settings.xml")] if a.gui else []) + a.sumo_args.split()
     s = open(os.path.join(scen_dir, "AdditionalFiles.xml")).read().replace('file="detectors.xml"', f'file="{out}/detectors.xml"'); open(f"{out}/add.xml", "w").write(s)

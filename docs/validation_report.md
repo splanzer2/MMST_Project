@@ -24,6 +24,12 @@ State of 29 December 2026. An independent reviewer (a separate AI agent that had
 * The variants 4 to 13 were built again, with the same network and demand as before. Their runs were not repeated.
 * Not repeated: OD estimation, calibration, videos. The installation was not tested on Windows.
 
+## Additions of 30 December 2026
+
+* Variants 14 and 15, the breakdown and the detector tests were added. The controllers of scenarios 2 and 3 give the same results as before: scenario 1 is identical in ten seeds, scenarios 2 and 3 in nine of ten seeds each. The remaining seed differs by 1.3 s and 0.7 s, because these rows of `runs.csv` were computed on macOS and the check ran on Linux.
+* Variant 14 at +10 % demand: one collision and no teleports in ten runs.
+* These additions were checked by script and by eye, not by an independent reviewer.
+
 ## Defects found and corrected in the earlier review
 
 | Defect | Correction |

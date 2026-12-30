@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aarau Traffic Simulation</title>
+<meta name="description" content="Interactive results of a SUMO simulation of the morning peak in Aarau: compare signal controls, demand levels and routes.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--sign:#0b4f9e;--signdeep:#083a76;--motor:#00764a;--asphalt:#2f353b;--mark:#f6c700;--paper:#eceff1;--ink:#1d2329;--mute:#56616b}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font:400 17px/1.55 Overpass,"Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--paper)}
+a{color:var(--sign)}button,select,input{font:inherit}
+:focus-visible{outline:3px solid var(--mark);outline-offset:2px}
+.sign{background:var(--sign);color:#fff;border-radius:10px;box-shadow:inset 0 0 0 4px var(--sign),inset 0 0 0 7px #fff;padding:26px 30px}
+.sign a{color:#fff}
+#stage{position:relative;height:min(82vh,900px);min-height:520px;background:var(--asphalt);overflow:hidden}
+#cv{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+#stage .sign{position:absolute;left:22px;top:22px;max-width:430px}
+h1{font-weight:800;font-size:34px;line-height:1.08;margin:0 0 8px;letter-spacing:-.01em}
+#stage p{margin:0;font-size:16px;line-height:1.4}
+.read{position:absolute;bottom:14px;color:#fff;background:#1b2025d9;padding:9px 14px;border-radius:6px;font-size:15px;line-height:1.35;pointer-events:none}
+.read b{font-size:25px;font-weight:800;font-variant-numeric:tabular-nums}
+#ra{left:22px}#rb{right:22px;text-align:right}
+#grip{position:absolute;top:0;bottom:0;width:28px;margin-left:-14px;cursor:ew-resize;touch-action:none;background:none;border:0;padding:0}
+#grip:before{content:"";position:absolute;left:12px;top:0;bottom:0;width:4px;background:repeating-linear-gradient(var(--mark) 0 26px,transparent 26px 40px)}
+#grip:after{content:"";position:absolute;left:0;top:50%;width:28px;height:44px;margin-top:-22px;border-radius:6px;background:var(--mark)}
+#zoom{position:absolute;right:22px;top:22px;display:grid;gap:6px}
+#zoom button{width:42px;height:42px;border:0;border-radius:6px;background:#fff;color:var(--ink);font-size:22px;font-weight:600;cursor:pointer}
+#places{position:absolute;right:76px;top:22px;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;max-width:420px}
+#places button{border:0;border-radius:6px;background:#fff;color:var(--ink);padding:8px 12px;height:42px;cursor:pointer}
+#wait{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);color:#fff;background:#1b2025;padding:12px 20px;border-radius:6px}
+.bar{background:var(--asphalt);color:#fff;padding:14px 22px;display:grid;grid-template-columns:auto 1fr auto;gap:14px 20px;align-items:center}
+.bar label{font-size:15px}.bar select{margin-left:6px;padding:7px 8px;border-radius:5px;border:0;max-width:240px}
+#play{background:var(--mark);color:#111;border:0;border-radius:6px;padding:10px 0;width:92px;font-weight:800;cursor:pointer}
+#clock{font-weight:800;font-size:24px;font-variant-numeric:tabular-nums;min-width:74px}
+.opts{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center}
+input[type=range]{width:100%;accent-color:var(--mark)}
+.key{display:flex;align-items:center;gap:8px;font-size:14px;margin-left:auto}.key i{display:block;width:130px;height:10px;border-radius:2px;background:linear-gradient(90deg,#d7191c,#e66101 21%,#fdc846 50%,#78c8f0 79%,#1e90ff)}
+main{max-width:1180px;margin:0 auto;padding:0 22px}
+section{padding:64px 0 0}h2{font-weight:800;font-size:29px;line-height:1.15;margin:0 0 10px;max-width:24em}
+section>p{max-width:68ch;margin:0 0 22px}
+.two{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:34px;align-items:start}
+svg{display:block;width:100%;height:auto}svg text{font-family:inherit;fill:var(--mute);font-size:14px}
+.pick{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 14px}.pick button{border:2px solid var(--sign);background:#fff;color:var(--sign);border-radius:6px;padding:7px 13px;font-weight:600;cursor:pointer}.pick button[aria-pressed=true]{background:var(--sign);color:#fff}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}td,th{padding:9px 8px;text-align:right;border-bottom:1px solid #c5ccd2;font-size:15px}th{font-weight:600;color:var(--mute)}td:first-child,th:first-child{text-align:left}td i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:9px}
+.note{color:var(--mute);font-size:15px}
+#od{position:relative;border-radius:10px;overflow:hidden;background:var(--asphalt)}#od circle{cursor:pointer}
+.dest{list-style:none;margin:14px 0 0;padding:0}.dest li{display:flex;justify-content:space-between;gap:16px;padding:7px 0;border-top:2px solid #ffffff55;font-weight:600;font-size:18px;line-height:1.25}.dest span{font-variant-numeric:tabular-nums}
+.films{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 28px}.films figure{margin:0}.films video{width:100%;aspect-ratio:16/9;background:var(--asphalt);border-radius:6px;display:block}.films figcaption{margin-top:9px;font-size:16px}.films b{display:block;font-weight:800;font-size:19px}
+footer{margin-top:76px;background:var(--asphalt);color:#dfe4e8;padding:30px 22px;font-size:15px}footer a{color:#fff}footer div{max-width:1136px;margin:auto}
+@media(max-width:820px){.two,.films{grid-template-columns:minmax(0,1fr)}#stage{height:88vh}#stage .sign{right:22px;padding:18px 20px}h1{font-size:26px}#places{display:none}#zoom{top:auto;bottom:110px}.key{margin-left:0}.bar{gap:12px}.read{font-size:13px}.read b{font-size:20px}#rb{right:12px}#ra{left:12px}}
+</style></head><body>
+<div id="stage"><canvas id="cv" role="img" aria-label="Aerial image of Aarau with simulated vehicles, two scenarios side by side"></canvas>
+<button id="grip" aria-label="Divider between the two scenarios, move with arrow keys"></button>
+<div class="sign"><h1>Aarau, 7 to 8 in the morning</h1><p>Every coloured bar is a simulated vehicle. Pull the yellow line to compare two ways of controlling the same traffic.</p></div>
+<div id="places"></div><div id="zoom"><button data-z="1.5" aria-label="Zoom in">+</button><button data-z=".667" aria-label="Zoom out">&minus;</button></div>
+<div class="read" id="ra"></div><div class="read" id="rb"></div><div id="wait">Loading vehicles</div></div>
+<div class="bar"><button id="play">Pause</button><input id="time" type="range" min="0" max="1798" value="0" step="1" aria-label="Time of day"><span id="clock">07:00</span>
+<div class="opts"><label>Left<select id="a"></select></label><label>Right<select id="b"></select></label><label>Demand<select id="x"><option value="1.0">today</option><option value="1.1" selected>+10 %</option></select></label><label>Speed<select id="v"><option value="10">10x</option><option value="30" selected>30x</option><option value="90">90x</option></select></label><span class="key">0 km/h<i></i>50 km/h</span></div></div>
+<main>
+<section><h2>How much time do drivers lose?</h2><p>Mean delay per vehicle between 06:00 and 09:00, compared with driving freely. Lines show the mean of all runs, bands the 95 % confidence interval. The time axis is logarithmic, because the network breaks down above +10 %.</p>
+<div class="two"><div><svg id="chart" viewBox="0 0 640 430" role="img" aria-label="Delay per vehicle over demand for all scenarios"></svg></div><div><div class="pick" id="dem" role="group" aria-label="Demand"></div><table id="tab"></table><p class="note" id="runs"></p></div></div></section>
+<section><h2>Where do they come from, where do they go?</h2><p>Estimated trips between 07:00 and 08:00. Pick an entry on the map to see its destinations.</p>
+<div class="two"><div id="od"></div><div class="sign"><strong id="from" style="font-size:24px;line-height:1.15;display:block;font-weight:800"></strong><span id="sum"></span><ul class="dest" id="dest"></ul></div></div></section>
+<section><h2>What the runs show</h2><p>Short films made from the recorded trajectories. All with demand +10 % unless noted. Each film shows one run, the statements in the report rest on ten.</p><div class="films" id="films"></div></section>
+</main>
+<footer><div>Student project for Microscopic Modelling and Simulation of Traffic Operations, ETH Zurich, autumn 2026. Code and report on <a href="https://github.com/splanzer2/MMST_Project">GitHub</a>. Simulation with <a href="https://eclipse.dev/sumo/">Eclipse SUMO</a>. Aerial image: swisstopo.</div></footer>
+<script src="web/meta.js"></script>
+<script>
+const $=s=>document.getElementById(s),runs={},COL={1:"#6b747c",2:"#0072b2",3:"#c98500",14:"#009e73",4:"#b0589a",12:"#d1495b"},NM={...META.names,4:"Gais bypass",12:"Max-pressure + bypass"};
+/* trajectories */
+function RUN(id,s){const b=Uint8Array.from(atob(s),c=>c.charCodeAt(0)),d=new DataView(b.buffer),T=[];let p=0;while(p<b.length){const f=d.getUint16(p,1),n=d.getUint16(p+2,1),k=b[p+4],P=new Float32Array(2*n);let x=d.getUint16(p+5,1),y=d.getUint16(p+7,1);P[0]=x*META.unit;P[1]=y*META.unit;p+=9;for(let i=1;i<n;i++){x+=d.getInt8(p++);y+=d.getInt8(p++);P[2*i]=x*META.unit;P[2*i+1]=y*META.unit}T.push({f,n,k,P})}T.sort((a,b)=>a.f-b.f);runs[id].T=T;runs[id].ok&&runs[id].ok()}
+function load(id){if(!runs[id]){runs[id]={};runs[id].p=new Promise((ok,no)=>{runs[id].ok=ok;const s=document.createElement("script");s.src=`web/run_${id}.js`;s.onerror=()=>{delete runs[id];no()};document.head.append(s)})}return runs[id].p}
+const cv=$("cv"),g=cv.getContext("2d"),img=new Image();img.src="web/map.jpg";img.onload=()=>dirty=1;
+let W,H,dpr,view={x:META.places["Gais"][0]+110/META.mpp,y:META.places["Gais"][1]-110/META.mpp,z:1.1*META.mpp/.897},split=.5,t=520,play=!matchMedia("(prefers-reduced-motion:reduce)").matches,last=0,dirty=1,A,B;
+const RAMP=[[0,215,25,28],[3,230,97,1],[7,253,200,70],[11,120,200,240],[14,30,144,255]],PAL=[...Array(57)].map((_,i)=>{const v=i/4;let j=0;while(j<3&&v>RAMP[j+1][0])j++;const a=RAMP[j],b=RAMP[j+1],w=(v-a[0])/(b[0]-a[0]);return`rgb(${[1,2,3].map(q=>Math.round(a[q]+(b[q]-a[q])*w))})`});
+function fit(){dpr=Math.min(devicePixelRatio||1,2);W=$("stage").clientWidth;H=$("stage").clientHeight;cv.width=W*dpr;cv.height=H*dpr;clampView();$("grip").style.left=split*W+"px";dirty=1}
+function clampView(){const m=Math.max(W/META.w,H/META.h);view.z=Math.min(Math.max(view.z,m),9);const a=W/2/view.z,b=H/2/view.z;view.x=Math.min(Math.max(view.x,a),META.w-a);view.y=Math.min(Math.max(view.y,b),META.h-b)}
+function side(run,x0,x1){if(!run||!run.T)return[0,0,0];g.save();g.beginPath();g.rect(x0,0,x1-x0,H);g.clip();const z=view.z,ox=W/2-view.x*z,oy=H/2-view.y*z,i0=Math.floor(t),w=t-i0;let n=0,st=0,sp=0;const L=Math.max(5/META.mpp*z,7),B=Math.max(2/META.mpp*z,3.8);
+ for(const v of run.T){if(v.f>i0)break;const i=i0-v.f;if(i>=v.n-1)continue;const P=v.P,x=P[2*i],y=P[2*i+1],dx=P[2*i+2]-x,dy=P[2*i+3]-y,s=Math.hypot(dx,dy)*META.mpp/META.step;n++;sp+=s;if(s<1.4)st++;if(s>.3)v.a=Math.atan2(dy,dx);else if(v.a===undefined){v.a=0;for(let j=i;j<v.n-1;j++){const a=P[2*j+2]-P[2*j],b=P[2*j+3]-P[2*j+1];if(a*a+b*b>1){v.a=Math.atan2(b,a);break}}}
+  const X=(x+dx*w)*z+ox,Y=(y+dy*w)*z+oy;if(X<x0-20||X>x1+20||Y<-20||Y>H+20)continue;g.save();g.translate(X,Y);g.rotate(v.a);g.fillStyle=PAL[Math.min(56,s*4|0)];const l=v.k?L*2.2:L;g.fillRect(-l,-B/2,l,B);g.restore()}
+ g.restore();return[n,st,n?sp/n*3.6:0]}
+function draw(){g.setTransform(dpr,0,0,dpr,0,0);const z=view.z;g.fillStyle="#2f353b";g.fillRect(0,0,W,H);if(img.complete&&img.naturalWidth)g.drawImage(img,W/2-view.x*z,H/2-view.y*z,META.w*z,META.h*z);g.fillStyle="#0b12185c";g.fillRect(0,0,W,H);const s=split*W;
+ [["ra",A,0,s],["rb",B,s,W]].forEach(([id,k,a,b])=>{const q=side(runs[k],a,b);$(id).innerHTML=`${NM[k.split("_")[0]]}<br><b>${q[1]}</b> of ${q[0]} standing<br><b>${q[2].toFixed(0)}</b> km/h mean speed`});
+ const m=Math.floor(t*META.step/60);$("clock").textContent=`07:${String(m).padStart(2,"0")}`;$("time").value=t}
+function loop(n){const d=Math.min((n-last)/1000,.1);last=n;if(play&&runs[A]?.T&&runs[B]?.T){t+=d*$("v").value/META.step;if(t>1797)t=0;dirty=1}if(dirty){dirty=0;draw()}requestAnimationFrame(loop)}
+async function choose(){A=$("a").value+"_"+$("x").value;B=$("b").value+"_"+$("x").value;$("wait").hidden=false;$("wait").textContent="Loading vehicles";try{await Promise.all([load(A),load(B)]);$("wait").hidden=true}catch(e){$("wait").textContent="The vehicle data did not load. Reload the page, or run tools/build_web.py if docs/web is empty."}dirty=1}
+for(const k in META.names)for(const s of["a","b"])$(s).add(new Option(META.names[k],k));$("a").value=1;$("b").value=14;["a","b","x"].forEach(i=>$(i).onchange=choose);
+$("play").onclick=()=>{play=!play;$("play").textContent=play?"Pause":"Play"};$("play").textContent=play?"Pause":"Play";$("time").oninput=e=>{t=+e.target.value;dirty=1};
+const zoom=(f,x=W/2,y=H/2)=>{const a=view.x+(x-W/2)/view.z,b=view.y+(y-H/2)/view.z;view.z*=f;clampView();view.x=a-(x-W/2)/view.z;view.y=b-(y-H/2)/view.z;clampView();dirty=1};
+document.querySelectorAll("#zoom button").forEach(b=>b.onclick=()=>zoom(+b.dataset.z));cv.addEventListener("wheel",e=>{if(!e.ctrlKey&&!e.metaKey)return;e.preventDefault();zoom(Math.exp(-e.deltaY/300),e.offsetX,e.offsetY)},{passive:false});cv.ondblclick=e=>zoom(1.8,e.offsetX,e.offsetY);
+const ptr=new Map;let pd=0;cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);ptr.set(e.pointerId,[e.clientX,e.clientY]);pd=0};cv.onpointerup=cv.onpointercancel=e=>{ptr.delete(e.pointerId);pd=0};
+cv.onpointermove=e=>{const p=ptr.get(e.pointerId);if(!p)return;if(ptr.size==1){view.x-=(e.clientX-p[0])/view.z;view.y-=(e.clientY-p[1])/view.z;clampView();dirty=1}ptr.set(e.pointerId,[e.clientX,e.clientY]);if(ptr.size==2){const[a,b]=[...ptr.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]),r=cv.getBoundingClientRect();if(pd)zoom(d/pd,(a[0]+b[0])/2-r.left,(a[1]+b[1])/2-r.top);pd=d}};
+const setSplit=s=>{split=Math.min(Math.max(s,.03),.97);$("grip").style.left=split*W+"px";dirty=1};$("grip").onpointerdown=e=>{$("grip").setPointerCapture(e.pointerId);$("grip").onpointermove=e=>setSplit((e.clientX-cv.getBoundingClientRect().left)/W)};$("grip").onpointerup=()=>$("grip").onpointermove=null;$("grip").onkeydown=e=>{const d={ArrowLeft:-.03,ArrowRight:.03}[e.key];if(d){e.preventDefault();setSplit(split+d)}};
+Object.entries(META.places).forEach(([n,p])=>{const b=document.createElement("button");b.textContent=n;b.onclick=()=>{view={x:p[0],y:p[1],z:p[2]};clampView();dirty=1};$("places").append(b)});
+addEventListener("resize",fit);fit();choose();requestAnimationFrame(loop);
+/* delay chart */
+const XS=["0.8","0.9","1.0","1.1","1.2"],XL=["-20 %","-10 %","today","+10 %","+20 %"],K=META.kpi,ks=[1,2,3,14,4,12],px=i=>66+i*96,py=v=>380-340*Math.log(v/35)/Math.log(900/35);
+{let s="";for(const v of[50,100,200,400,800])s+=`<line x1="56" x2="470" y1="${py(v)}" y2="${py(v)}" stroke="#c5ccd2"/><text x="48" y="${py(v)+4}" text-anchor="end">${v} s</text>`;XL.forEach((l,i)=>s+=`<text x="${px(i)}" y="408" text-anchor="middle">${l}</text>`);s+=`<rect id="mark" y="30" width="44" height="352" fill="#0b4f9e" opacity=".09"/>`;
+const D=k=>XS.map((x,i)=>[i,K[k][x]?.delay]).filter(d=>d[1]);for(const k of ks){const d=D(k);s+=`<path d="M${d.map(([i,v])=>px(i)+","+py(v[0]+v[1])).join("L")}L${d.reverse().map(([i,v])=>px(i)+","+py(Math.max(v[0]-v[1],36))).join("L")}Z" fill="${COL[k]}" opacity=".1"/>`}
+const ends=ks.map(k=>[k,py(D(k).at(-1)[1][0])]).sort((a,b)=>a[1]-b[1]);for(let i=1;i<ends.length;i++)ends[i][1]=Math.max(ends[i][1],ends[i-1][1]+17);const ov=ends.at(-1)[1]-py(105);if(ov>0)for(const e of ends.slice(-2))e[1]-=ov/2;
+for(const k of ks){const d=D(k);s+=`<path d="M${d.map(([i,v])=>px(i)+","+py(v[0])).join("L")}" fill="none" stroke="${COL[k]}" stroke-width="3"/>`+d.map(([i,v])=>`<circle cx="${px(i)}" cy="${py(v[0])}" r="4.5" fill="${COL[k]}" stroke="#eceff1" stroke-width="1.5"><title>${NM[k]}, ${XL[i]}: ${v[0].toFixed(1)} s</title></circle>`).join("")}for(const[k,y]of ends)s+=`<text x="462" y="${y+4}" style="fill:${COL[k]};font-weight:600;font-size:14.5px">${NM[k]}</text>`;$("chart").innerHTML=s}
+function level(i){[...$("dem").children].forEach((b,j)=>b.setAttribute("aria-pressed",i==j));$("mark").setAttribute("x",px(i)-22);const x=XS[i],b=K[1][x].delay[0];$("tab").innerHTML="<tr><th>Scenario</th><th>Delay</th><th>vs. base</th></tr>"+ks.map(k=>{const q=K[k][x];return`<tr><td><i style="background:${COL[k]}"></i>${NM[k]}</td><td>${q.delay[0].toFixed(0)} s</td><td>${k==1?"":(q.delay[0]>b?"+":"&minus;")+Math.abs(100*(q.delay[0]/b-1)).toFixed(0)+" %"}</td></tr>`}).join("");$("runs").textContent=`${K[1][x].n} runs per scenario.`+(i==4?" With so few runs above capacity, the ranking of the signal controls is not certain.":" The bypass is a construction measure, the others only change the control.")}
+XL.forEach((l,i)=>{const b=document.createElement("button");b.textContent=l;b.onclick=()=>level(i);$("dem").append(b)});level(3);
+/* origin destination */
+const Z=META.zones,zi=Object.fromEntries(Z.map((z,i)=>[z[4],i])),y0=80,vh=META.h-160;
+function od(c){const z=Z[zi[c]],o=Object.entries(META.od[c]||{}).filter(d=>d[0]!=c).sort((a,b)=>b[1]-a[1]),T=o.reduce((a,b)=>a+b[1],0);let s=`<svg viewBox="0 ${y0} ${META.w} ${vh}"><image href="web/map.jpg" width="${META.w}" height="${META.h}" opacity=".5"/>`;for(const[d,v]of o){const q=Z[zi[d]],mx=(z[2]+q[2])/2+(q[3]-z[3])*.18,my=(z[3]+q[3])/2-(q[2]-z[2])*.18;s+=`<path d="M${z[2]},${z[3]}Q${mx},${my} ${q[2]},${q[3]}" fill="none" stroke="#fff" stroke-opacity=".85" stroke-width="${Math.max(v/7,1.5)}" stroke-linecap="round"/>`}
+ for(const q of Z){const on=q[4]==c,gate=q[1]=="gate";s+=`<circle tabindex="0" role="button" aria-label="${q[0]}" data-c="${q[4]}" cx="${Math.min(Math.max(q[2],30),META.w-30)}" cy="${Math.min(Math.max(q[3],y0+30),y0+vh-30)}" r="${on?46:gate?34:17}" fill="${on?"#f6c700":gate?"#0b4f9e":"#5d7fa8"}" stroke="#fff" stroke-width="7"><title>${q[0]}</title></circle>`}$("od").innerHTML=s+"</svg>";$("od").querySelectorAll("circle").forEach(e=>{e.onclick=()=>od(e.dataset.c);e.onkeydown=k=>{if(k.key=="Enter"||k.key==" "){k.preventDefault();od(e.dataset.c)}}});
+ $("from").textContent=z[0];$("sum").textContent=T?`${Math.round(T)} vehicles per hour, main destinations`:"No vehicles start here in this hour";$("dest").innerHTML=o.slice(0,7).map(d=>`<li>${Z[zi[d[0]]][0]}<span>${Math.round(d[1])}</span></li>`).join("")}
+od("A1R");
+/* films */
+$("films").innerHTML=META.films.map(f=>`<figure><video controls preload="none" playsinline poster="media/${f[0]}.jpg" src="media/${f[0]}.mp4"></video><figcaption><b>${f[1]}</b>${f[2]}</figcaption></figure>`).join("");
+</script></body></html>

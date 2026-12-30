@@ -83,7 +83,9 @@ class Model:
             else:
                 f, I, O, A = self.furness(h)
                 if method == "riehl":
-                    sys.path.insert(0, HERE); from sumotool_riehl_OD_Matrix_Estimation_tools import OD_MatrixEstimator
+                    c = os.environ.get("MMST_COURSE", os.path.join(HERE, "../../../eth_microsimulation_traffic"))
+                    if not os.path.isdir(c): raise SystemExit("method riehl needs the course tools: git clone https://github.com/DerKevinRiehl/eth_microsimulation_traffic next to this repository, or set MMST_COURSE to the clone")
+                    sys.path.insert(0, os.path.join(c, "sumo_analysis_tools_riehl")); from sumotool_riehl_OD_Matrix_Estimation_tools import OD_MatrixEstimator
                     np.random.seed(1); mask = np.array([[float((a, b) in set(self.od)) for b in A] for a in A]); keep_i, keep_o = I > 0, O > 0
                     e = OD_MatrixEstimator(I[keep_i], O[keep_o], mask[np.ix_(keep_i, keep_o)], algorithm="Entropy-Maximization"); M = np.zeros(mask.shape); M[np.ix_(keep_i, keep_o)] = e.run_estimation()
                     ix = {z: i for i, z in enumerate(A)}; f = np.array([M[ix[a], ix[b]] for a, b in self.od])

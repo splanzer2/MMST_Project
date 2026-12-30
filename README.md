@@ -1,134 +1,131 @@
+<div align="center">
+
 # Relieving the Kreuzplatz and Gais bottleneck in Aarau
 
-Group project in *Microscopic Modelling and Simulation of Traffic Operations* (101-0492-00L, HS2026, ETH Zürich). Group K: Severin Planzer, Carlos Hunziker.
+**A calibrated SUMO model of the morning peak, three signal controls, and what happens when they are pushed to their limits**
 
-## Case study
+[Interactive map](https://splanzer2.github.io/MMST_Project/) | [Report (PDF)](report/report.pdf) | [Films](docs/animations.md) | [How to run](docs/how_to_run.md) | [All documentation](docs/README.md)
 
-In the morning peak, traffic from the motorway link A1R, Buchs, Suhr and the western suburbs meets at the signalised Kreuzplatz and the roundabout Gais in Aarau. We model the network around seven cantonal count stations from 06:00 to 09:00 in SUMO, including neighbourhood traffic, and calibrate it with counts and TomTom travel times. Then we compare the current situation with two traffic control solutions.
+![Light trails of all simulated vehicles in one morning peak](docs/media/light_trails.gif)
 
-**Result:** we recommend scenario 2, max-pressure control. It reduces the mean delay by about 7 % at both demand levels, as long as the network is not saturated (see `docs/sensitivity.md`). The metering of scenario 3 has no effect today. At +10 % demand it reduces the delay by 6 %, but this is not significant (p = 0.055). The bottleneck is the entry of Industriestrasse at the roundabout Gais, and neither control removes its queue.
+</div>
 
-| Mean delay [s/veh] | 1 Base | 2 Max-pressure | 3 Metering at Gais |
+Every line above is one simulated vehicle between 07:00 and 08:00, coloured by the road it came from. In the morning, traffic from the motorway link A1R, Buchs, Suhr and the western suburbs meets at two points: the signalised **Kreuzplatz** and the roundabout **Gais**, only 200 m apart. We ask how much a better control can achieve there, and where it stops helping.
+
+Group K, *Microscopic Modelling and Simulation of Traffic Operations* (101-0492-00L), ETH Zurich, autumn 2026: Severin Planzer, Carlos Hunziker.
+
+## Results
+
+| Mean delay [s/veh] | 1 Base | 2 Max-pressure | 3 ALINEA metering at Gais |
 |---|---|---|---|
 | Today | 55.8 ± 1.5 | **51.6 ± 1.4** (-7.4 %) | 55.7 ± 1.8 (-0.2 %) |
-| Demand +10 % | 92.6 ± 11.8 | **86.1 ± 9.9** (-7.0 %) | 86.9 ± 10.6 (-6.1 %) |
+| Demand +10 % | 92.6 ± 11.8 | **86.1 ± 9.9** (-7.0 %) | 86.9 ± 10.6 (-6.1 %, not significant) |
 
-Ten seeds, 95 % confidence interval.
+Ten runs with common seeds, 95 % confidence interval, all trips from 06:00 to 09:00.
 
-Full report: [`report/report.pdf`](report/report.pdf).
+1. **Max-pressure helps, without building anything.** It saves about 7 % of the delay at both demand levels. We recommend it.
+2. **The real bottleneck is a single yield line.** At Gais, Industriestrasse has to wait for 855 circulating vehicles per hour. No signal control removes this queue, a short bypass lane does (-30 % at +10 % demand).
+3. **The network is close to its limit.** At +20 % demand it breaks down under every signal control.
+4. **Less traffic beats better signals.** With 10 % fewer vehicles and today's signals, the delay per vehicle falls by 12 %.
+5. **Max-pressure needs a safety net.** It tolerates inaccurate detectors, but a dead one can lock the whole network. A fallback to fixed times prevents this ([details](docs/measures.md)).
+
+## See it
+
+| The same car in four controls | The queue on Industriestrasse |
+|---|---|
+| ![Race](docs/media/race.gif) | ![Shockwave](docs/media/shockwave.gif) |
+| **How max-pressure decides** | **The tipping point: today, +10 %, +20 %** |
+| ![Max-pressure explained](docs/media/max_pressure_explained.gif) | ![Tipping point](docs/media/tipping_point.gif) |
+
+All nine films in full quality with explanations: [docs/animations.md](docs/animations.md). On the [interactive map](https://splanzer2.github.io/MMST_Project/) you can compare the controls side by side yourself.
 
 ## Scenarios
 
-| No. | Folder | Description | Control |
+| No. | Folder | What changes | Control |
 |---|---|---|---|
-| 1 | `simulation_models/scenario_1_model` | Base: current situation, no measure | actuated signals, no TraCI |
-| 2 | `simulation_models/scenario_2_model` | Max-pressure control at all nine signal controllers | TraCI, class `MaxPressure` |
-| 3 | `simulation_models/scenario_3_model` | Ramp metering control (ALINEA) at two entries of the roundabout Gais | TraCI, class `AlineaMeter` |
+| 1 | [`scenario_1_model`](simulation_models/scenario_1_model) | base, current situation | actuated signals |
+| 2 | [`scenario_2_model`](simulation_models/scenario_2_model) | max-pressure at all nine signal controllers | TraCI, `MaxPressure` |
+| 3 | [`scenario_3_model`](simulation_models/scenario_3_model) | ramp metering (ALINEA) at two entries of the roundabout Gais | TraCI, `AlineaMeter` |
 
-Both TraCI controllers are in [`simulation_models/common/controllers.py`](simulation_models/common/controllers.py). Demand, routes and road layout are the same in all three scenarios.
+Demand, routes and road layout are the same in all three. The controllers are in [`controllers.py`](simulation_models/common/controllers.py). Twelve further variants, from a bypass to 30 km/h, were screened: [docs/scenario_screening.md](docs/scenario_screening.md).
 
-Ten further variants were screened with three seeds. They are not part of the report and lie in `simulation_models/variants/`: Gais bypass (4), Webster fixed time (5), retimed signals (6), self-organising signals (7), gating (8), 30 km/h (9), route guidance (10), max-pressure with simple metering (11), max-pressure with bypass (12) and simple metering (13). Results: [`docs/scenario_screening.md`](docs/scenario_screening.md).
+Beyond the report we tested four more questions, see [docs/measures.md](docs/measures.md): signals at Gais coordinated with the Kreuzplatz, less traffic, a breakdown in the peak hour, and faulty detectors.
 
-## Installation
-
-Python 3.12 or newer (tested with 3.13). SUMO is installed as a Python package, no separate installation is needed.
+## Quick start
 
 ```
-python -m venv .venv
-.venv\Scripts\activate            (Windows)      source .venv/bin/activate   (Linux, macOS)
+git clone https://github.com/splanzer2/MMST_Project
+cd MMST_Project
 pip install -r requirements.txt
+python run_all.py --quick
 ```
 
-## Run the simulations
-
-| Command | Effect |
-|---|---|
-| `python run_all.py --quick` | builds network, demand and scenario folders from the raw data, runs the three scenarios with one seed, checks quality (about 5 min) |
-| `python run_all.py` | all runs, tables and report figures (about 160 runs of one to two minutes, finished runs are skipped) |
-| `python run_all.py --variants` | also builds and runs the variants 4 to 13 |
-| `python run_all.py --estimate --calibrate --compare --videos` | also repeats OD estimation, calibration, the comparison of approaches and the videos (`--videos` needs ffmpeg) |
-
-The environment variable `MMST_WORKERS` sets the number of parallel runs (default 2).
-
-A single scenario:
+This builds the network, the demand and the scenarios from the raw data, runs each scenario once and checks the quality, in about five minutes. SUMO comes with the Python packages. To watch a scenario:
 
 ```
-sumo-gui -c simulation_models/scenario_1_model/Configuration.sumocfg
 python simulation_models/scenario_2_model/RunSimulation.py --seed 1 --gui
-python simulation_models/scenario_3_model/RunSimulation.py --seed 1 --gui
-python tools/batch.py scenario_1_model scenario_3_model --seeds 1-3 --scale 1.1
 ```
 
-Scenario 1 runs directly in SUMO. Scenarios 2 and 3 need `RunSimulation.py` because the signals are controlled through TraCI. Opened directly in sumo-gui, they run without this control. `--gui` opens sumo-gui with an aerial image as background. For scenario 1, add `-g simulation_models/common/gui_settings.xml` to the `sumo-gui` command. Seeds are fixed (1 to 10) and shared by all scenarios. Output goes to `runs/` or to the folder in the environment variable `MMST_RUNS`, single TraCI runs to the subfolder `manual/`. Downloaded map tiles are stored in `.cache/tiles/` or in `MMST_TILES`.
+Everything else is in [docs/how_to_run.md](docs/how_to_run.md).
 
-## Repository structure
+## How the model is built
+
+```mermaid
+flowchart LR
+  A[OpenStreetMap<br>aerial images] --> N[Network<br>9 signals, 1 roundabout]
+  B[7 count stations<br>national model NPVM<br>population, jobs] --> D[OD matrix<br>least squares and<br>route equilibrium]
+  N --> D
+  D --> C[Calibration<br>counts, TomTom<br>travel times]
+  C --> S[Scenarios 1 to 3<br>variants 4 to 15]
+  S --> R[10 seeds<br>paired t-tests] --> P[Report, films,<br>interactive map]
+```
+
+The base reproduces all 39 hourly counts with GEH below 5 and the TomTom travel times with a mean error of 7.5 %.
+
+<details>
+<summary><b>Repository structure</b></summary>
 
 ```
 run_all.py, requirements.txt      one command for everything, pinned SUMO version
 demand_model_data/
   researched_data/                counts, population, jobs, NPVM volumes, vehicle type shares
-  entrance_and_exit_definitions/  zones.csv: 10 gates and 25 neighbourhood accesses, volumes, number of routes
-  route_definitions/              routes.csv: all 1005 simulated routes with share, length and streets
-  od_matrix_estimation/           estimation, route equilibrium, comparison of approaches, OD matrices per hour
+  entrance_and_exit_definitions/  zones.csv: 10 gates and 25 neighbourhood accesses
+  route_definitions/              routes.csv: all 1005 simulated routes
+  od_matrix_estimation/           estimation, route equilibrium, comparison of approaches, OD matrices
 simulation_models/
   network_source/                 OSM extract, patch files, network build, signal plans
   common/                         TraCI controllers, GUI settings
-  scenario_1_model/               base
-  scenario_2_model/               max-pressure control
-  scenario_3_model/               metering at the roundabout Gais
-  variants/                       further variants 4 to 13 (screening)
-simulation_output/                compressed output and log file of seed 1 for each scenario
-simulation_analysis/              parsers, indicators, tables, figures, notebook, results as CSV
-tools/                            scenario builder, calibration, batch runs, quality check, videos
+  scenario_1_model/ to scenario_3_model/
+  variants/                       further variants 4 to 15
+simulation_output/                compressed output and log of seed 1 for each scenario
+simulation_analysis/              indicators, tables, figures, notebook, results as CSV
+tools/                            scenario builder, calibration, batch runs, quality check, films, web data
 report/                           LaTeX source and report.pdf
-docs/                             decision log, network verification, calibration, screening, sensitivity, literature, validation
-media/                            videos and GIFs
-archive/                          earlier versions of the project, not needed
+docs/                             documentation, films and the interactive page
 ```
+</details>
 
-## Output and parsing
+<details>
+<summary><b>Limitations</b></summary>
 
-Each run folder holds:
+* Signal plans are assumed, the real ones are not public.
+* Pedestrians, cyclists, buses and the railway crossing are not modelled.
+* Six gates and the neighbourhood traffic rest on the national model and on assumed trip rates.
+* Routes stay fixed at today's equilibrium.
+* The signals at Gais do not exist today.
 
-| File | Content | Parsed by |
-|---|---|---|
-| `tripinfo.xml` | one entry per vehicle: times, delay, stops, HBEFA4 emissions (seed-dependent) | `metrics.trips`, `metrics.kpis` |
-| `edgedata.xml` | speed, density and waiting time per edge and 15 min | `figures.mfd`, heat map video |
-| `detectors.xml` | induction loops at the count stations (`st_*`) and of the metering control (`al_*`), 15 min | `metrics.detector_counts` (GEH) |
-| `summary.xml` | vehicles running and waiting over time | inspection |
-| `stats.xml`, `log.txt` | teleports, collisions, emergency braking, warnings | `metrics.safety`, `tools/check_run.py` |
-| `control.csv` | scenario 3 only: measured occupancy, metering rate and green times per cycle | `figures.fig_control` |
-| `kpi.json` | all indicators of the run | `tools/batch.py` collects them in `simulation_analysis/results/runs.csv` |
+Tests of these assumptions: [docs/sensitivity.md](docs/sensitivity.md) and [docs/decision_log.md](docs/decision_log.md).
+</details>
 
-`simulation_analysis/tables.py` computes means, 95 % confidence intervals and paired t-tests over common seeds. `compare.py` extracts the delay over time, per entry and the queue at Gais from the raw runs. `figures.py` draws all report figures, and `report_figures.ipynb` runs both step by step. Delay is the time loss plus the waiting time before entering the network, for all trips planned to depart between 06:00 and 09:00. Space-time diagrams and videos use trajectories recorded by `tools/record.py`, which are not stored here because of their size.
-
-## Videos
-
-The videos compare the base with **variant 12** (max-pressure and bypass, demand +10 %), not with scenario 2 or 3. The drone flight shows the base.
-
-| | |
-|---|---|
-| ![Speed map](media/heatmap_speed.gif) | ![Kreuzplatz](media/kreuzplatz_signals.gif) |
-| Mean speed 06 to 09 h, base and solution ([mp4](media/heatmap_speed.mp4)) | Kreuzplatz with signals and queues ([mp4](media/kreuzplatz_signals.mp4)) |
-| ![Time-lapse](media/timelapse_network.gif) | ![Drone](media/drone_flight.gif) |
-| Time-lapse of the peak hour ([mp4](media/timelapse_network.mp4)) | Drone flight ([mp4](media/drone_flight.mp4)) |
-
-Split-screen drive of the same trip: [follow_cam_split.mp4](media/follow_cam_split.mp4).
-
-## Limitations
-
-Signal plans are assumed. Pedestrians, cyclists, buses and the railway crossing are not modelled. Six gates and the neighbourhood traffic rest on the national model and on assumed trip rates. Routes stay fixed at today's equilibrium. The metering signals of scenario 3 do not exist today. See the report and `docs/decision_log.md`.
-
-## Sources
+## Sources and credits
 
 | Data | Source |
 |---|---|
 | Traffic counts 2025 | [Kanton Aargau, Verkehrserhebungen](https://www.ag.ch/de/themen/mobilitaet-verkehr/verkehrsdaten/verkehrserhebungen) |
 | National passenger transport model NPVM | [Bundesamt für Raumentwicklung](https://www.are.admin.ch/npvm) |
 | Population 2025, jobs 2023 per hectare | Bundesamt für Statistik via [api3.geo.admin.ch](https://api3.geo.admin.ch) |
-| Road network | [OpenStreetMap contributors](https://www.openstreetmap.org), ODbL |
+| Road network | [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL |
 | Aerial image, map | [swisstopo](https://www.swisstopo.admin.ch) |
 | Typical travel times | TomTom Routing API, 28 December 2026 |
-| Course tools | [Kevin Riehl, eth_microsimulation_traffic](https://github.com/DerKevinRiehl/eth_microsimulation_traffic) |
 
-Literature: [`docs/literature.md`](docs/literature.md).
+The course material, SUMO tutorials and analysis tools by Kevin Riehl are not copied here. They live in his repository [eth_microsimulation_traffic](https://github.com/DerKevinRiehl/eth_microsimulation_traffic). Literature: [docs/literature.md](docs/literature.md).

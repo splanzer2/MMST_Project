@@ -3,8 +3,9 @@ import json, sys, gzip, shutil
 from batch import *
 import numpy as np
 from lxml import etree
-def record(k, scale=1.0, seed=1, t0=25200, t1=28800):
-    scen = path(f"scenario_{k}_model"); out = os.path.join(RUNS, f"rec_{k}_{scale:.2f}"); os.makedirs(out, exist_ok=True)
+def record(k, scale=1.0, seed=1, t0=25200, t1=28800, scen=None):
+    """scen: other scenario folder, for example with an incident; k is then the name of the recording"""
+    scen = scen or path(f"scenario_{k}_model"); out = os.path.join(RUNS, f"rec_{k}_{scale:.2f}"); os.makedirs(out, exist_ok=True)
     if os.path.exists(out + "/fcd.npz"): return out
     net = sumolib.net.readNet(os.path.join(scen, "Network.net.xml"), withPrograms=True); ids = [t.getID() for t in net.getTrafficLights()]
     open(out + "/rec.add.xml", "w").write("<additional>" + "".join(f'<timedEvent type="SaveTLSStates" source="{i}" dest="{out}/tls_raw.xml"/>' for i in ids) + "</additional>")

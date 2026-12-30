@@ -1,6 +1,6 @@
 # Scenario screening
 
-The three scenarios of the report (1 to 3) and ten further variants (4 to 13, `simulation_models/variants/`), three seeds each. Variant 13 is the simple on/off metering that scenario 3 replaced. Delay = time loss + waiting time before entry, all trips planned to depart 06:00 to 09:00. Values with 95 % confidence interval (t distribution); p from a paired t-test over common seeds.
+The three scenarios of the report (1 to 3) and twelve further variants (4 to 15, `simulation_models/variants/`), three seeds each. Variant 13 is the simple on/off metering that scenario 3 replaced. Delay = time loss + waiting time before entry, all trips planned to depart 06:00 to 09:00. Values with 95 % confidence interval (t distribution); p from a paired t-test over common seeds.
 
 ## Demand of today
 
@@ -19,6 +19,8 @@ The three scenarios of the report (1 to 3) and ten further variants (4 to 13, `s
 | 11 | Max-pressure + simple metering | 3 | 51.3 ± 9.2 | -6.8 % | 0.030 | 58.9 ± 14.2 | 144 ± 71 | 1.83 ± 0.38 | 35.3 ± 1.8 | 6.23 ± 0.40 | 0.0 |
 | 12 | Max-pressure + bypass | 3 | 48.5 ± 3.7 | -11.9 % | 0.018 | 54.6 ± 5.9 | 122 ± 13 | 1.70 ± 0.16 | 35.8 ± 0.8 | 6.17 ± 0.30 | 0.0 |
 | 13 | Gais simple metering | 3 | 55.1 ± 7.9 | +0.2 % | 0.824 | 62.1 ± 9.9 | 143 ± 42 | 1.84 ± 0.29 | 34.6 ± 1.5 | 6.32 ± 0.37 | 0.0 |
+| 14 | Max-pressure incl. Gais | 3 | 50.7 ± 4.6 | -7.9 % | 0.025 | 58.1 ± 8.8 | 132 ± 18 | 1.82 ± 0.22 | 35.4 ± 0.9 | 6.23 ± 0.32 | 0.0 |
+| 15 | Max-pressure + ALINEA | 3 | 51.3 ± 10.3 | -6.7 % | 0.051 | 59.3 ± 17.6 | 143 ± 76 | 1.82 ± 0.43 | 35.3 ± 2.0 | 6.23 ± 0.43 | 0.0 |
 
 ## Demand +10 %
 
@@ -37,8 +39,10 @@ The three scenarios of the report (1 to 3) and ten further variants (4 to 13, `s
 | 11 | Max-pressure + simple metering | 3 | 84.6 ± 19.2 | -0.0 % | 0.996 | 94.2 ± 38.2 | 310 ± 255 | 2.71 ± 0.54 | 30.1 ± 2.7 | 7.54 ± 0.63 | 0.0 |
 | 12 | Max-pressure + bypass | 3 | 58.7 ± 6.7 | -30.7 % | 0.077 | 72.5 ± 15.3 | 168 ± 67 | 2.10 ± 0.23 | 34.1 ± 1.2 | 7.02 ± 0.34 | 0.0 |
 | 13 | Gais simple metering | 3 | 82.7 ± 27.2 | -2.3 % | 0.636 | 93.8 ± 45.2 | 286 ± 261 | 2.52 ± 0.59 | 30.4 ± 3.9 | 7.51 ± 0.79 | 0.0 |
+| 14 | Max-pressure incl. Gais | 3 | 79.6 ± 28.8 | -6.0 % | 0.509 | 89.8 ± 39.4 | 232 ± 146 | 2.69 ± 0.77 | 30.9 ± 4.1 | 7.46 ± 0.82 | 0.0 |
+| 15 | Max-pressure + ALINEA | 3 | 81.5 ± 31.2 | -3.8 % | 0.568 | 93.3 ± 40.0 | 292 ± 238 | 2.68 ± 0.69 | 30.6 ± 4.5 | 7.49 ± 0.86 | 0.0 |
 
-Scenarios 1 to 3 and the bypass variants 4 and 12 were simulated with ten seeds, see `sensitivity.md`.
+Scenarios 1 to 3 and the variants 4, 12 and 14 were simulated with ten seeds, see `sensitivity.md`.
 
 ## Parameter tuning (one seed)
 
@@ -71,3 +75,21 @@ Demand +10 %. These seeds are not used for the results. Mean delay of all trips 
 | simple on/off metering (variant 13) | | | | | | 98.2 | | |
 
 The advantage of the chosen set over the base is 5.5 s and not significant (paired t-test, p = 0.17). In the first round it was 11 s, in the second round with new seeds it disappeared. This shows how easily a few seeds mislead near capacity. At the demand of today (seeds 21 to 24) all sets lie within 0.3 s of the base.
+
+## Tuning of variant 14 (roundabout Gais as tenth max-pressure controller)
+
+Demand +10 %, same tuning seeds 21 to 32 as above, not used for the results. FLOW = normal roundabout, HOLD = the two metering signals are red so that Industriestrasse can enter. Mean delay of all trips 06:00 to 09:00 [s/veh].
+
+| Set | Mean of 12 seeds |
+|---|---|
+| Base | 95.7 |
+| Max-pressure without Gais (scenario 2) | 94.7 |
+| Max-pressure and ALINEA (variant 15) | 96.0 |
+| ALINEA alone (scenario 3) | 90.2 |
+| gain 1, FLOW at least 12 s | 86.0 |
+| same without coordination with the ramp to the Kreuzplatz | 85.7 |
+| **chosen: FLOW at least 24 s** | **82.9** |
+| FLOW at least 36 s | 84.2 |
+| FLOW at least 24 s, detection 120 m instead of 250 m | 88.3 |
+
+Six seeds only (21 to 26): detection 120 m 85.5, shorter HOLD 90.1, gain 0.5 91.3, gain 2 93.7. The coordination, which stops a HOLD while the ramp to the Kreuzplatz is full, brings no measurable benefit. Raw values: `simulation_analysis/results/tuning_gais.csv`, script `tools/tune_gais.py`.

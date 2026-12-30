@@ -29,3 +29,21 @@ Demand +10 %. These seeds are not used for the results. Mean delay of all trips 
 | simple on/off metering (variant 13) | | | | | | 98.2 | | |
 
 The advantage of the chosen set over the base is 5.5 s and not significant (paired t-test, p = 0.17). In the first round it was 11 s, in the second round with new seeds it disappeared. This shows how easily a few seeds mislead near capacity. At the demand of today (seeds 21 to 24) all sets lie within 0.3 s of the base.
+
+## Tuning of variant 14 (roundabout Gais as tenth max-pressure controller)
+
+Demand +10 %, same tuning seeds 21 to 32 as above, not used for the results. FLOW = normal roundabout, HOLD = the two metering signals are red so that Industriestrasse can enter. Mean delay of all trips 06:00 to 09:00 [s/veh].
+
+| Set | Mean of 12 seeds |
+|---|---|
+| Base | 95.7 |
+| Max-pressure without Gais (scenario 2) | 94.7 |
+| Max-pressure and ALINEA (variant 15) | 96.0 |
+| ALINEA alone (scenario 3) | 90.2 |
+| gain 1, FLOW at least 12 s | 86.0 |
+| same without coordination with the ramp to the Kreuzplatz | 85.7 |
+| **chosen: FLOW at least 24 s** | **82.9** |
+| FLOW at least 36 s | 84.2 |
+| FLOW at least 24 s, detection 120 m instead of 250 m | 88.3 |
+
+Six seeds only (21 to 26): detection 120 m 85.5, shorter HOLD 90.1, gain 0.5 91.3, gain 2 93.7. The coordination, which stops a HOLD while the ramp to the Kreuzplatz is full, brings no measurable benefit. Raw values: `simulation_analysis/results/tuning_gais.csv`, script `tools/tune_gais.py`.

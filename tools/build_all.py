@@ -1,4 +1,4 @@
-"""Builds the scenario folders from the raw inputs: python build_all.py [--variants]. Scenarios 1 to 3 go to simulation_models/, the variants 4 to 13 to simulation_models/variants/"""
+"""Builds the scenario folders from the raw inputs: python build_all.py [--variants]. Scenarios 1 to 3 go to simulation_models/, the variants 4 to 15 to simulation_models/variants/"""
 import json
 from build_scenario import *
 import webster as W
@@ -7,7 +7,8 @@ SCEN = {1: ("Base", "current situation, actuated signals", "-"), 2: ("Max-pressu
         4: ("Gais bypass", "right-turn bypass Industriestrasse > Buchserstrasse", "infrastructure"), 5: ("Webster fixed time", "Webster splits, common 80 s cycle, green wave on the main axis", "signal plan"), 6: ("Retimed actuated", "actuated control with Webster-based maximum greens and shorter gaps", "signal plan"),
         7: ("Self-organising", "Gershenson type self-organising signals", "TraCI"), 8: ("Gating", "PI perimeter control of the Aaretalstrasse inflow", "TraCI"), 9: ("30 km/h centre", "speed limit 30 km/h in the centre", "speed"),
         10: ("Route guidance", "30 % of the drivers reroute every 2 min on live travel times", "ITS"), 11: ("Max-pressure + simple metering", "scenario 2 and variant 13 combined", "TraCI"), 12: ("Max-pressure + bypass", "scenario 2 and variant 4 combined", "TraCI + infrastructure"),
-        13: ("Gais simple metering", "queue-actuated on/off metering of two roundabout entries", "TraCI")}
+        13: ("Gais simple metering", "queue-actuated on/off metering of two roundabout entries", "TraCI"),
+        14: ("Max-pressure incl. Gais", "scenario 2 with the roundabout Gais as tenth, coordinated max-pressure controller", "TraCI"), 15: ("Max-pressure + ALINEA", "scenarios 2 and 3 combined", "TraCI")}
 MAIN = (1, 2, 3)
 HEAD = '''"""Scenario {k}: {d}. Run: python RunSimulation.py --seed 1 [--gui] [--libsumo]"""
 import os, sys
@@ -49,16 +50,16 @@ def main(variants=False):
     m = E.Model(); m.load(os.path.join(E.HERE, "od_final")); p = json.load(open(os.path.join(ROOT, "simulation_analysis/results/calibrated_params.json")))
     for k, (name, d, typ) in SCEN.items():
         if k not in MAIN and not variants: continue
-        f = os.path.join(MODELS, "" if k in MAIN else "variants", f"scenario_{k}_model"); nf = {3: "meter", 11: "meter", 13: "meter", 4: "bypass", 12: "bypass", 9: "t30"}.get(k); nf = os.path.join(NS, f"Network_{nf}.net.xml") if nf else None
+        f = os.path.join(MODELS, "" if k in MAIN else "variants", f"scenario_{k}_model"); nf = {3: "meter", 14: "meter", 15: "meter", 11: "meter", 13: "meter", 4: "bypass", 12: "bypass", 9: "t30"}.get(k); nf = os.path.join(NS, f"Network_{nf}.net.xml") if nf else None
         tls = None
         if k == 5: tls = lambda net: fixed(net, m)
         if k == 6: tls = lambda net: retimed(net, m)
-        if k in (3, 11, 13): tls = lambda net: base_tls(net) + "\n" + meter_tls(net)
-        scenario(f, m, p, tls=tls, netfile=nf, extra=loops(None) if k == 3 else "", meta=f"scenario {k}: {name}, calibrated parameters")
+        if k in (3, 11, 13, 14, 15): tls = lambda net: base_tls(net) + "\n" + meter_tls(net)
+        scenario(f, m, p, tls=tls, netfile=nf, extra=loops(None) if k in (3, 15) else "", meta=f"scenario {k}: {name}, calibrated parameters")
         if k in (4, 12): q = os.path.join(f, "Demand.xml"); s = open(q).read(); assert OLD in s; open(q, "w").write(s.replace(OLD, NEW))
         if k == 10:
             q = os.path.join(f, "Configuration.sumocfg"); s = open(q).read(); open(q, "w").write(s.replace("    <random_number>", '    <routing><device.rerouting.probability value="0.3"/><device.rerouting.period value="120"/><device.rerouting.adaptation-interval value="30"/><device.rerouting.adaptation-steps value="10"/></routing>\n    <random_number>'))
-        c = {2: "*[" + MP + "]", 3: "AlineaMeter(S, net)", 13: "RoundaboutMeter(S, net)", 7: "*[" + MP.replace("MaxPressure", "SOTL") + "]", 8: "Gating(S, net)", 11: "*[" + MP + "], RoundaboutMeter(S, net)", 12: "*[" + MP + "]"}.get(k)
+        c = {2: "*[" + MP + "]", 3: "AlineaMeter(S, net)", 13: "RoundaboutMeter(S, net)", 7: "*[" + MP.replace("MaxPressure", "SOTL") + "]", 8: "Gating(S, net)", 11: "*[" + MP + "], RoundaboutMeter(S, net)", 12: "*[" + MP + "]", 14: "*[" + MP + "], GaisPressure(S, net)", 15: "*[" + MP + "], AlineaMeter(S, net)"}.get(k)
         r = os.path.join(f, "RunSimulation.py")
         if c: open(r, "w").write(HEAD.format(k=k, d=d, c=c, up='"..", ' if k in MAIN else '"..", "..", '))
         elif os.path.exists(r): os.remove(r)

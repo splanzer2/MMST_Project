@@ -12,7 +12,7 @@ Each row: options, criterion, choice and reason. Values are reproducible with th
 | 6 | Time step | 0.5 s, 1 s | 0.5 s | Must be well below the driver time gap (calibrated 0.81 s), otherwise the Krauss model is not collision-free. |
 | 7 | Period | | 05:45 to 09:30, evaluation of all trips planned to depart 06:00 to 09:00 | 15 min warm-up, 30 min to let the last vehicles arrive. |
 | 8 | Vehicle types | four (interim); two | cars incl. vans and motorcycles, trucks | The counts only separate heavy vehicles. Feedback 2. |
-| 9 | Direction of station 1389 and place of station 3050 | as in the interim model; corrected | corrected | See `inventory.md`. |
+| 9 | Direction of station 1389 and place of station 3050 | as in the interim model; corrected | corrected | Cantonal reports: at 1389 the interim entry edge led towards Gais, which is the opposite direction. 3050 counts the one-way approach on Poststrasse from the north, not Bahnhofstrasse west. |
 | 10 | Demand approach | five approaches, see below | generalised least squares plus route equilibrium | Only approach without gridlock and with all counts reproduced. |
 | 11 | Uncounted gates | guess; NPVM national model | NPVM volume 07 to 08 h times 1.25, 55 % inbound | Assumption. The counts are 1.64 times NPVM over the seven stations, with 1.25 to 2.32 per station (`structure_data/npvm_station_ratio.csv`). The lower end was used. Tested with 1.0, 1.5 and 1.64, see `sensitivity.md`. |
 | 12 | Neighbourhood traffic | fixed 30 % share (interim); population and jobs per hectare | 0.08 car trips per resident and 0.12 per job in the peak hour, 25 % in the opposite direction, as weak prior | Rates are assumptions, so the prior weight is low and half and 1.5 times the traffic were tested. |
@@ -30,6 +30,9 @@ Each row: options, criterion, choice and reason. Values are reproducible with th
 | 24 | Control law of the metering at Gais | on/off metering driven by the queue (variant 13); ALINEA | ALINEA with queue override | Known feedback law from the course, needs only three induction loops. The simple metering had almost no effect (+0.2 % today, -2.3 % at +10 %, three seeds). |
 | 25 | Place of the control detectors | detector 1 at 60 m or 150 m before the yield line | 60 m; override detectors about 210 m before the metering signals | At 150 m the control reacts later and was not better in the tuning. The override detectors lie far enough upstream to allow normal metering queues. |
 | 26 | Version of SUMO | system installation; pinned package | pinned 1.29.0 for all runs | With another version the base delay changes. 65 of 66 runs of scenarios 1 and 2 repeated on macOS agree exactly with the runs on Linux. |
+| 27 | Signals at Gais (variant 14) | in the report as fourth scenario; variant | variant | Best mean at +10 % demand, but the gain over scenario 2 is not significant (-2.8 %, p = 0.26). |
+| 28 | Protection against failed detectors | none; forced maximum red; fixed-time fallback | documented as a requirement, fallback tested | Only the fallback prevents the breakdown of the network, see `measures.md`. The controllers of scenarios 2 and 3 are unchanged. |
+| 29 | Course material | copy in the repository; link | link | The course tools are maintained in the [repository of Kevin Riehl](https://github.com/DerKevinRiehl/eth_microsimulation_traffic). |
 
 ## Soft targets on roads without a count station (decision 21)
 
@@ -52,7 +55,7 @@ Two-way volumes from 07 to 08 h [veh/h]. Target = NPVM times 1.25. Defined in `N
 |---|---|---|---|---|---|---|
 | Furness, shortest path (interim approach) | 1 | 1140 | 7271 | 28 % | 13.5 | 3240 |
 | `routeSampler.py` on counts | 1 | 0 | 8323 | 23 % | 12.1 | 2339 |
-| Entropy method of the course toolbox, shortest path | 1 | 1183 | 7954 | 28 % | 14.8 | 3528 |
+| Entropy method of the [course toolbox](https://github.com/DerKevinRiehl/eth_microsimulation_traffic), shortest path | 1 | 1183 | 7954 | 28 % | 14.8 | 3528 |
 | Furness, `duaIterate.py` (12 iterations) | 1 | 813 | 6410 | 31 % | 13.0 | 1827 |
 | **Generalised least squares, route equilibrium** | 3 | 0 | 0 | 100 % | 0.9 | 50 |
 

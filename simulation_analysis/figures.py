@@ -8,7 +8,7 @@ OUT = os.path.join(ROOT, "report/figures"); RES = os.path.join(HERE, "results");
 from matplotlib import font_manager as _fm
 FONT = "Arial" if any(f.name == "Arial" for f in _fm.fontManager.ttflist) else "Liberation Sans"     # metric-compatible substitute on Linux
 plt.rcParams.update({"font.family": FONT, "font.size": 9, "axes.labelsize": 9, "axes.titlesize": 9, "xtick.labelsize": 8, "ytick.labelsize": 8, "legend.fontsize": 8, "axes.spines.top": False, "axes.spines.right": False, "legend.frameon": False, "axes.titlelocation": "left", "savefig.dpi": 300, "pdf.fonttype": 42, "axes.grid": False, "lines.linewidth": 1.5})
-NAMES = {1: "Base", 2: "Max-pressure", 3: "Gais metering", 4: "Gais bypass", 5: "Webster fixed time", 6: "Retimed actuated", 7: "Self-organising", 8: "Gating", 9: "30 km/h centre", 10: "Route guidance", 11: "Max-pressure + simple metering", 12: "Max-pressure + bypass", 13: "Gais simple metering"}
+NAMES = {1: "Base", 2: "Max-pressure", 3: "Gais metering", 4: "Gais bypass", 5: "Webster fixed time", 6: "Retimed actuated", 7: "Self-organising", 8: "Gating", 9: "30 km/h centre", 10: "Route guidance", 11: "Max-pressure + simple metering", 12: "Max-pressure + bypass", 13: "Gais simple metering", 14: "Max-pressure incl. Gais", 15: "Max-pressure + ALINEA"}; SCREEN = range(1, 14)     # the figure of the report shows 1 to 13
 COL = {1: "#4a4a4a", 2: "#0072B2", 3: "#D55E00", 4: "#E69F00", 12: "#009E73"}; MK = {1: "o", 2: "s", 3: "D", 4: "^", 12: "v"}; LS = {1: "-", 2: "--", 3: "-.", 4: ":", 12: "-"}
 MAIN = (1, 2, 3); LONG = {1: "Scenario 1 (base)", 2: "Scenario 2 (max-pressure)", 3: "Scenario 3 (metering at Gais)"}      # the three scenarios of the report
 def save(f, n): os.makedirs(OUT, exist_ok=True); f.savefig(os.path.join(OUT, n + ".pdf")); f.savefig(os.path.join(OUT, n + ".png")); plt.close(f); print(n)
@@ -64,7 +64,7 @@ def fig_calibration():
 
 def fig_screening():
     d = runs(); f, a = plt.subplots(1, 2, figsize=(W, 3.0), sharey=True); base = {s: d[(d.k == 1) & (d.scale == s) & (d.seed <= 3)].delay.mean() for s in (1.0, 1.1)}
-    o = [1] + sorted([k for k in NAMES if k != 1], key=lambda k: d[(d.k == k) & (d.scale == 1.1) & (d.seed <= 3)].delay.mean()); y = {k: len(o)-1-i for i, k in enumerate(o)}; XM = {1.0: 100, 1.1: 220}
+    o = [1] + sorted([k for k in SCREEN if k != 1], key=lambda k: d[(d.k == k) & (d.scale == 1.1) & (d.seed <= 3)].delay.mean()); y = {k: len(o)-1-i for i, k in enumerate(o)}; XM = {1.0: 100, 1.1: 220}
     for ax, s, t in zip(a, (1.0, 1.1), ("a   Demand of today (100 %)", "b   Demand +10 %")):
         ax.axvline(base[s], c="#777", lw=.8, ls=":")
         for k in o:
