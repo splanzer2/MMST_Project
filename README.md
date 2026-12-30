@@ -4,15 +4,23 @@
 
 **A calibrated SUMO model of the morning peak, three signal controls, and what happens when they are pushed to their limits**
 
-[Interactive map](https://splanzer2.github.io/MMST_Project/) | [Report (PDF)](report/report.pdf) | [Films](docs/animations.md) | [How to run](docs/how_to_run.md) | [All documentation](docs/README.md)
+[![Light trails of all simulated vehicles in one morning peak](docs/media/light_trails.gif)](https://splanzer2.github.io/MMST_Project/)
 
-![Light trails of all simulated vehicles in one morning peak](docs/media/light_trails.gif)
+### [Open the interactive map](https://splanzer2.github.io/MMST_Project/)
+
+Watch every vehicle of the morning peak and compare two signal controls side by side, right in the browser.
+
+[![Interactive map](https://img.shields.io/badge/Interactive_map-262b30?style=for-the-badge)](https://splanzer2.github.io/MMST_Project/)
+[![Report](https://img.shields.io/badge/Report_(PDF)-2c5f7c?style=for-the-badge)](report/report.pdf)
+[![Films](https://img.shields.io/badge/Films-2c5f7c?style=for-the-badge)](docs/animations.md)
+[![How to run](https://img.shields.io/badge/How_to_run-2c5f7c?style=for-the-badge)](docs/how_to_run.md)
+[![Documentation](https://img.shields.io/badge/Documentation-2c5f7c?style=for-the-badge)](docs/README.md)
 
 </div>
 
-Every line above is one simulated vehicle between 07:00 and 08:00, coloured by the road it came from. In the morning, traffic from the motorway link A1R, Buchs, Suhr and the western suburbs meets at two points: the signalised **Kreuzplatz** and the roundabout **Gais**, only 200 m apart. We ask how much a better control can achieve there, and where it stops helping.
+Every line in the picture is one simulated vehicle between 07:00 and 08:00, coloured by the road it came from. In the morning, traffic from the motorway link A1R, Buchs, Suhr and the western suburbs meets at two points: the signalised **Kreuzplatz** and the roundabout **Gais**, only 200 m apart. We ask how much a better control can achieve there, and where it stops helping.
 
-Group K, *Microscopic Modelling and Simulation of Traffic Operations* (101-0492-00L), ETH Zurich, autumn 2026: Severin Planzer, Carlos Hunziker.
+Student project for *Microscopic Modelling and Simulation of Traffic Operations* (101-0492-00L), ETH Zurich, autumn 2026: Severin Planzer, Carlos Hunziker.
 
 ## Results
 
